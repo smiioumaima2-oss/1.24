@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <description
+  >Activity Timeline is an application that gives you a 360° view of all activities related to any object of your choice. A chronological view that consolidates all activities related to a record. Built with Salesforce security certification compliance.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Dynamic Timeline</masterLabel>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+        name="taskQuickActions"
+        type="String"
+        label="Task Quick Actions"
+        description="Task quick action API names in order, comma-separated (e.g. Opportunity.Task_Quote, Opportunity.Task_Order, Global.NewTask:New Task). Include the namespace of packaged actions. Listed in the Task caret menu and opened as native quick actions (the Task button always opens New Task); related objects are then hidden. Empty = New Task + related objects."
+        default=""
+      />
+            <property
+        name="emailChannel"
+        type="String"
+        label="Email Channel"
+        description="MS2 opens the Activity Timeline email composer (default). Standard opens the Salesforce Send Email action (Global.SendEmail) on the current record and does not use the MS2 composer."
+        datasource="MS2,Standard"
+        default="MS2"
+      />
+            <property
+        name="standardEmailAction"
+        type="String"
+        label="Standard Email Action"
+        description="API name of the Send Email quick action used when Email Channel is Standard. Default Global.SendEmail. Include the namespace when the action is packaged, for example Global.MS2TECH__SendEmail. An unknown name opens an empty modal."
+        default="Global.SendEmail"
+      />
+            <property
+        name="defaultPageSize"
+        type="String"
+        label="Default Page Size"
+        description="Initial number of timeline records loaded from the server and View More batch size (25, 50, or 100). Further records load on demand via keyset pagination."
+        datasource="25,50,100"
+        default="25"
+      />
+            <property
+        name="configurationName"
+        type="String"
+        label="Configuration Name"
+        description="Timeline configuration to use for this page. Must match an existing Configuration Name for the record object. Empty = first available configuration for the object."
+        default=""
+      />
+            <property
+        name="showTasks"
+        type="Boolean"
+        label="Show Tasks"
+        description="When unchecked, Task and Log a Call rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEvents"
+        type="Boolean"
+        label="Show Events"
+        description="When unchecked, Event rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEmails"
+        type="Boolean"
+        label="Show Emails"
+        description="When unchecked, EmailMessage / List Email rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="groupByPeriod"
+        type="String"
+        label="Group By"
+        description="How past activities are grouped in the timeline: Month (default) or Day. Uses each activity date already returned by the server."
+        datasource="month,day"
+        default="month"
+      />
+            <property
+        name="multiHopSources"
+        type="String"
+        label="Multi-Hop Sources (JSON)"
+        description="Optional. JSON for indirect related records via UI API GraphQL (leaf object + nested parent path). Empty = disabled (default). Example: {&quot;sources&quot;:[{&quot;leafObject&quot;:&quot;Case&quot;,&quot;titleField&quot;:&quot;Subject&quot;,&quot;dateField&quot;:&quot;CreatedDate&quot;,&quot;label&quot;:&quot;Cases&quot;,&quot;path&quot;:[{&quot;relationshipName&quot;:&quot;Contact&quot;},{&quot;relationshipName&quot;:&quot;Account&quot;,&quot;filterField&quot;:&quot;Id&quot;}]}]}. Caps apply (max 3 sources, 4 hops, paginated)."
+        default=""
+      />
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+                <supportedFormFactor type="Small" />
+            </supportedFormFactors>
+        </targetConfig>
+        <targetConfig targets="lightning__AppPage">
+            <property
+        name="emailChannel"
+        type="String"
+        label="Email Channel"
+        description="MS2 opens the Activity Timeline email composer (default). Standard opens the Salesforce Send Email action (Global.SendEmail) on the current record and does not use the MS2 composer. Without a record, Standard shows an error and does not open the MS2 composer."
+        datasource="MS2,Standard"
+        default="MS2"
+      />
+            <property
+        name="standardEmailAction"
+        type="String"
+        label="Standard Email Action"
+        description="API name of the Send Email quick action used when Email Channel is Standard. Default Global.SendEmail. Include the namespace when the action is packaged, for example Global.MS2TECH__SendEmail. An unknown name opens an empty modal."
+        default="Global.SendEmail"
+      />
+            <property
+        name="defaultPageSize"
+        type="String"
+        label="Default Page Size"
+        description="Initial number of timeline records loaded from the server and View More batch size (25, 50, or 100). Further records load on demand via keyset pagination."
+        datasource="25,50,100"
+        default="25"
+      />
+            <property
+        name="configurationName"
+        type="String"
+        label="Configuration Name"
+        description="Timeline configuration to use for this page. Must match an existing Configuration Name for the record object. Empty = first available configuration for the object."
+        default=""
+      />
+            <property
+        name="showTasks"
+        type="Boolean"
+        label="Show Tasks"
+        description="When unchecked, Task and Log a Call rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEvents"
+        type="Boolean"
+        label="Show Events"
+        description="When unchecked, Event rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEmails"
+        type="Boolean"
+        label="Show Emails"
+        description="When unchecked, EmailMessage / List Email rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="groupByPeriod"
+        type="String"
+        label="Group By"
+        description="How past activities are grouped in the timeline: Month (default) or Day. Uses each activity date already returned by the server."
+        datasource="month,day"
+        default="month"
+      />
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+                <supportedFormFactor type="Small" />
+            </supportedFormFactors>
+        </targetConfig>
+        <targetConfig targets="lightning__HomePage">
+            <property
+        name="emailChannel"
+        type="String"
+        label="Email Channel"
+        description="MS2 opens the Activity Timeline email composer (default). Standard opens the Salesforce Send Email action (Global.SendEmail) on the current record and does not use the MS2 composer. Without a record, Standard shows an error and does not open the MS2 composer."
+        datasource="MS2,Standard"
+        default="MS2"
+      />
+            <property
+        name="standardEmailAction"
+        type="String"
+        label="Standard Email Action"
+        description="API name of the Send Email quick action used when Email Channel is Standard. Default Global.SendEmail. Include the namespace when the action is packaged, for example Global.MS2TECH__SendEmail. An unknown name opens an empty modal."
+        default="Global.SendEmail"
+      />
+            <property
+        name="defaultPageSize"
+        type="String"
+        label="Default Page Size"
+        description="Initial number of timeline records loaded from the server and View More batch size (25, 50, or 100). Further records load on demand via keyset pagination."
+        datasource="25,50,100"
+        default="25"
+      />
+            <property
+        name="configurationName"
+        type="String"
+        label="Configuration Name"
+        description="Timeline configuration to use for this page. Must match an existing Configuration Name for the record object. Empty = first available configuration for the object."
+        default=""
+      />
+            <property
+        name="showTasks"
+        type="Boolean"
+        label="Show Tasks"
+        description="When unchecked, Task and Log a Call rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEvents"
+        type="Boolean"
+        label="Show Events"
+        description="When unchecked, Event rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="showEmails"
+        type="Boolean"
+        label="Show Emails"
+        description="When unchecked, EmailMessage / List Email rows are hidden in the timeline UI. Data may still be queried from the server."
+        default="true"
+      />
+            <property
+        name="groupByPeriod"
+        type="String"
+        label="Group By"
+        description="How past activities are grouped in the timeline: Month (default) or Day. Uses each activity date already returned by the server."
+        datasource="month,day"
+        default="month"
+      />
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

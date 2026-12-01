@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Configuration_Name__c</fullName>
+    <deprecated>false</deprecated>
+    <description>User-friendly name for this timeline configuration</description>
+    <externalId>false</externalId>
+    <inlineHelpText>User-friendly name for this timeline configuration</inlineHelpText>
+    <label>Configuration Name</label>
+    <length>255</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

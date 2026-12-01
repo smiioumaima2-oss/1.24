@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Multi_Hop_Sources_JSON__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Internal multi-hop sources JSON consumed by dynamicTimeline GraphQL loader. Not edited by admins as raw JSON.</description>
+    <label>Multi-Hop Sources JSON</label>
+    <length>131072</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

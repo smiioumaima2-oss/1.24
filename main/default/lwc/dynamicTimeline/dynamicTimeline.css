@@ -1,0 +1,4419 @@
+/* Dynamic Timeline Component Styles - Activities-like */
+
+/* Custom styling hooks in timeline namespace (per SLDS linter) */
+.timeline-container {
+  --timeline-g-color-brand-base: #0176d3;
+  --timeline-g-color-brand-base-50: #0176d3;
+  --timeline-g-color-brand-base-40: #014486;
+  --timeline-c-icon-size-small: 0.75rem;
+  --timeline-c-icon-size-medium: 0.875rem;
+  --timeline-c-icon-size-large: 0.9375rem;
+  --slds-c-card-body-spacing-block-start: 0;
+  --slds-c-card-body-spacing-block-end: 0;
+  --slds-c-card-body-spacing-inline-start: 0;
+  --slds-c-card-body-spacing-inline-end: 0;
+  --timeline-padding-tiny: 1px;
+  --timeline-padding-micro: 2px;
+  /* Field hover: no visible background/border (SLDS-aligned, single source of truth) */
+  --timeline-field-hover-background: transparent;
+  --timeline-field-hover-border: transparent;
+}
+
+/* Main Container Responsive Design */
+.timeline-container {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Allow publisher dropdown menus to escape the card clipping */
+.timeline-container.publisher-menu-open {
+  overflow: visible !important;
+}
+
+.timeline-container.publisher-menu-open .timeline-body {
+  overflow: visible !important;
+}
+
+/* Page size dropup (25/50/100) — avoid clipping at the card bottom */
+.timeline-container.page-size-menu-open {
+  overflow: visible !important;
+  contain: none !important;
+}
+
+.timeline-container.page-size-menu-open .timeline-body {
+  overflow: visible !important;
+}
+
+/* Custom timeline classes to avoid SLDS class overrides (per SLDS linter) */
+.timeline-card {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Permission Error Styles - Simple Design */
+.permission-error-container {
+  margin: var(--timeline-g-spacing-4, 1rem) 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--timeline-g-spacing-4, 1rem);
+}
+
+.permission-error-card {
+  background: var(--timeline-g-color-palette-red-95, #fff5f5);
+  border: var(--timeline-g-sizing-border-2, 2px) solid
+    var(--timeline-g-color-palette-red-60, #dc3545);
+  border-radius: var(--timeline-g-radius-border-2, 8px);
+  padding: var(--timeline-g-spacing-6, 2rem);
+  /* max-width: 600px; removed per SLDS linter */
+  /* width: 100% removed per SLDS linter */
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+  margin: var(--timeline-g-spacing-6, 2rem) auto;
+}
+
+.permission-error-content {
+  flex: 1;
+}
+
+.permission-error-line {
+  margin: var(--timeline-g-spacing-2, 0.5rem) 0;
+  font-size: var(--timeline-g-font-scale-2, 1rem);
+  color: var(--timeline-g-color-palette-red-60, #dc3545);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Global responsive timeline styles - Force responsiveness */
+.timeline-item__actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+  margin-left: auto !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+  min-width: fit-content !important;
+}
+
+.timeline-item:hover .timeline-item__actions {
+  opacity: 1 !important;
+}
+
+/* Force actions to be visible on mobile and tablet */
+@media (max-width: 1024px) {
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: var(--timeline-g-sizing-border-1, 1px)
+      solid var(--timeline-g-color-palette-neutral-85, #d0d0d0) !important;
+    --timeline-c-button-color-background: var(
+      --timeline-g-color-palette-neutral-100,
+      #ffffff
+    ) !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-radius-border: 0.375rem !important;
+    --timeline-c-button-text-color: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-text-color-hover: var(
+      --timeline-g-color-palette-blue-30,
+      #014486
+    ) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon:hover {
+    transform: translateY(-1px) !important;
+    background: transparent !important; /* Remove gray background on hover */
+    box-shadow: none !important; /* Remove hover shadow */
+    --timeline-c-button-color-background-hover: transparent !important; /* Ensure no hover background */
+  }
+
+  .timeline-item__actions lightning-button-icon:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important; /* Remove shadow from active state */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original 1rem size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+}
+
+/* Animation pour la priorité urgente */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.timeline-body {
+  padding: var(--timeline-g-spacing-2, 0.5rem)
+    var(--timeline-g-spacing-3, 0.75rem) var(--timeline-g-spacing-3, 0.75rem);
+}
+
+.timeline-card-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.timeline-card-title__name {
+  font-size: var(--timeline-g-font-scale-2, 1rem);
+  font-weight: var(--timeline-g-font-weight-7, 700);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+}
+
+.timeline-card-title__meta {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-4, 400);
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+}
+
+.timeline-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.timeline-publisher {
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: visible;
+  z-index: 200;
+}
+
+.timeline-publisher__col {
+  margin-bottom: 0.25rem;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-publisher__col:has(.timeline-publisher__menu) {
+  z-index: 300;
+}
+
+.timeline-publisher__backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 250;
+  background: transparent;
+}
+
+.timeline-publisher__split {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  z-index: 260;
+}
+
+.timeline-publisher__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  cursor: pointer;
+}
+
+.timeline-publisher__split .timeline-publisher__btn--main {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right-width: 0;
+}
+
+.timeline-publisher__split .timeline-publisher__btn--main:last-child {
+  border-top-right-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  border-bottom-right-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  border-right-width: var(--timeline-g-sizing-border-1, 1px);
+}
+
+.timeline-publisher__split .timeline-publisher__btn--dropdown {
+  width: 1.75rem;
+  flex: 0 0 1.75rem;
+  padding: 0.25rem 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  /* Match standard Activity Timeline caret (blue chevron) */
+  color: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-publisher__split .timeline-publisher__btn--dropdown lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-publisher__btn:hover,
+.timeline-publisher__btn:focus {
+  background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+  border-color: var(--lwc-colorBrand, #0176d3);
+  color: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-publisher__btn:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--slds-g-color-palette-neutral-100, #ffffff),
+    0 0 0 4px var(--lwc-colorBrand, #0176d3);
+  z-index: 1;
+}
+
+.timeline-publisher__menu {
+  position: absolute;
+  top: calc(100% + 0.125rem);
+  left: 0;
+  right: auto;
+  min-width: 15rem;
+  max-width: 22rem;
+  z-index: 400;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  padding: 0.25rem 0;
+}
+
+.timeline-publisher__menu-item--muted {
+  cursor: default;
+  color: var(--slds-g-color-neutral-base-50, #706e6b);
+  font-style: italic;
+}
+
+.timeline-publisher__menu-item--muted:hover {
+  background: transparent;
+}
+
+.task-related-to-filtered {
+  position: relative;
+}
+
+.task-lookup-instant {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-lookup-instant__value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--slds-g-color-border-base-4, #747474);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: 0.8125rem;
+}
+
+.task-lookup-instant__value .slds-truncate {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task-lookup-instant__value--empty .slds-truncate {
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+}
+
+.task-lookup-instant__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.task-lookup-instant__change {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--timeline-g-color-brand-base-50, #0176d3);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.task-related-to-filtered__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--slds-g-color-border-base-4, #747474);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-related-to-filtered__trigger .slds-truncate {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task-related-to-filtered__menu {
+  position: absolute;
+  top: calc(100% + 0.125rem);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 14rem;
+  overflow-y: auto;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  padding: 0.25rem 0;
+}
+
+.task-related-to-filtered__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-related-to-filtered__option:hover,
+.task-related-to-filtered__option:focus {
+  background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.timeline-publisher__split--email .timeline-publisher__menu,
+.timeline-publisher__split--event .timeline-publisher__menu,
+.timeline-publisher__split--task .timeline-publisher__menu,
+.timeline-publisher__split--call .timeline-publisher__menu {
+  left: auto;
+  right: 0;
+}
+
+.timeline-publisher__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-4, 400);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.25;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.timeline-publisher__menu-item:hover,
+.timeline-publisher__menu-item:focus {
+  background: var(--slds-g-color-brand-base-95, #eef4ff);
+  color: var(--lwc-colorBrand, #0176d3);
+  outline: none;
+}
+
+/* Force responsive behavior on all elements */
+.timeline-container * {
+  box-sizing: border-box !important;
+  /* max-width: 100% !important; removed per SLDS linter */
+}
+
+/* Force container to adapt to any parent width */
+.timeline-container {
+  contain: layout style !important;
+  display: block !important;
+}
+
+/* Override any parent container constraints */
+.timeline-container,
+.timeline-container > *,
+.timeline-container * {
+  min-width: 0 !important;
+  /* max-width: 100% !important; removed per SLDS linter */
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+}
+
+/* Force flex items to shrink properly */
+.timeline-container [class*="slds-col"],
+.timeline-container [class*="slds-size"] {
+  min-width: 0 !important;
+  /* max-width: 100% !important; removed per SLDS linter */
+  flex-shrink: 1 !important;
+}
+
+/* Force text elements to wrap and truncate properly */
+.timeline-container h1,
+.timeline-container h2,
+.timeline-container h3,
+.timeline-container p,
+.timeline-container span,
+.timeline-container div {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto !important;
+}
+
+/* Force buttons to be responsive */
+.timeline-container button {
+  min-width: 0 !important;
+  /* max-width: 100% !important; removed per SLDS linter */
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Force lightning components to be responsive */
+.timeline-container lightning-button,
+.timeline-container lightning-combobox,
+.timeline-container lightning-input {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+}
+
+/* Force icons to scale properly */
+.timeline-container lightning-icon {
+  flex-shrink: 0 !important;
+  max-width: none !important;
+}
+
+/* Force timeline sections to be responsive */
+.timeline-section {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.timeline-item {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.timeline-item__content {
+  /* width: 100% !important; removed per SLDS linter */
+  /* max-width: 100% !important; removed per SLDS linter */
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Enhanced text handling for small spaces */
+
+.timeline-item__title-link,
+.timeline-item__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keep ellipsis even on very small screens - actions must stay on same line */
+@media (max-width: 400px) {
+  .timeline-item__title-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* Keep on one line - use ellipsis instead of wrapping */
+    /* line-height: 1.3; removed per SLDS linter */
+  }
+
+  .timeline-item__header {
+    flex-wrap: nowrap !important; /* Ensure actions stay on same line */
+  }
+}
+
+/* Ultra Narrow Containers - Sidebar-like layouts */
+@media (max-width: 300px) {
+  .timeline-container {
+    padding: var(--timeline-g-spacing-1, 0.25rem) !important;
+  }
+
+  /* Timeline items for ultra narrow */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-2, 0.375rem) !important;
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    margin-right: var(--timeline-g-spacing-2, 0.5rem) !important;
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-8, 1.75rem) !important;
+    height: var(--timeline-g-sizing-8, 1.75rem) !important;
+    min-width: var(--timeline-g-sizing-8, 1.75rem) !important;
+    min-height: var(--timeline-g-sizing-8, 1.75rem) !important;
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem) !important;
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-2, 0.625rem) !important;
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    gap: var(--timeline-g-spacing-2, 0.375rem) !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-6, 1.25rem) !important;
+    height: var(--timeline-g-sizing-6, 1.25rem) !important;
+  }
+
+  .timeline-item__content {
+    /* width: 100% !important; removed per SLDS linter */
+  }
+
+  .timeline-item__header {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* width: 100% !important; removed per SLDS linter */
+    flex-wrap: nowrap !important; /* Prevent wrapping - keep actions on same line */
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    flex-basis: 0 !important; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; /* Prevent wrapping */
+  }
+
+  .timeline-item__actions {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    min-width: fit-content !important; /* Ensure actions don't shrink */
+  }
+
+  .timeline-item__meta {
+    text-align: left !important;
+    /* width: 100% !important; removed per SLDS linter */
+    font-size: var(--timeline-g-font-scale-neg-1, 0.6875rem) !important;
+    order: 3 !important; /* Ensure meta comes last when wrapping */
+    width: 100% !important; /* Take full width when wrapping */
+  }
+
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  /* Filter controls for ultra narrow */
+  .filters-grid {
+    flex-direction: column !important;
+    gap: var(--timeline-g-spacing-2, 0.5rem) !important;
+  }
+
+  .object-type-field {
+    flex: none !important;
+    margin-right: 0 !important;
+    /* margin-bottom: 0.375rem !important; removed per SLDS linter - no replacement hook */
+  }
+
+  .custom-filter-button-container {
+    flex: none !important;
+    padding-top: 0 !important;
+    align-items: stretch !important;
+  }
+
+  .custom-filter-button-container lightning-button {
+    /* width: 100% !important; removed per SLDS linter */
+  }
+}
+
+/* Extra Small Spaces - Very constrained layouts */
+@media (max-width: 400px) {
+  .timeline-container {
+    padding: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  /* Timeline items for extra small spaces */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-1, 0.375rem);
+    margin-right: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-11, 2.5rem);
+    height: var(--timeline-g-sizing-11, 2.5rem);
+    min-width: var(--timeline-g-sizing-11, 2.5rem);
+    min-height: var(--timeline-g-sizing-11, 2.5rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.6875rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-3, 0.75rem);
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-7, 1.5rem);
+    height: var(--timeline-g-sizing-7, 1.5rem);
+  }
+
+  .timeline-item__content {
+    /* width: 100% removed per SLDS linter */
+  }
+
+  .timeline-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.375rem);
+    /* width: 100% removed per SLDS linter */
+  }
+
+  .timeline-item__title {
+    /* width: 100% removed per SLDS linter */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.375rem);
+  }
+
+  .timeline-item__meta {
+    text-align: left;
+    /* width: 100% removed per SLDS linter */
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  }
+
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  /* Filter controls for extra small spaces */
+  .filters-grid {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .object-type-field {
+    flex: none !important;
+    margin-right: 0 !important;
+    margin-bottom: var(--timeline-g-spacing-2, 0.5rem) !important;
+  }
+
+  .custom-filter-button-container {
+    flex: none !important;
+    padding-top: 0 !important;
+    align-items: stretch !important;
+  }
+
+  .custom-filter-button-container lightning-button {
+    /* width: 100% !important; removed per SLDS linter */
+  }
+}
+
+/* Small Spaces - Sidebar-like layouts */
+@media (max-width: 600px) and (min-width: 401px) {
+  /* Timeline items for small spaces */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    margin-right: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-10, 2.25rem);
+    height: var(--timeline-g-sizing-10, 2.25rem);
+    min-width: var(--timeline-g-sizing-10, 2.25rem);
+    min-height: var(--timeline-g-sizing-10, 2.25rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-4, 1rem);
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-8, 1.75rem);
+    height: var(--timeline-g-sizing-8, 1.75rem);
+  }
+
+  .timeline-item__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .timeline-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-item__title {
+    /* width: 100% removed per SLDS linter */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-item__meta {
+    text-align: left;
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  /* Filter controls for small spaces */
+  .filters-grid {
+    flex-direction: column !important;
+    gap: var(--timeline-g-spacing-4, 1rem) !important;
+  }
+
+  .object-type-field {
+    flex: none !important;
+    margin-right: 0 !important;
+    margin-bottom: var(--timeline-g-spacing-3, 0.75rem) !important;
+  }
+
+  .custom-filter-button-container {
+    flex: none !important;
+    padding-top: 0 !important;
+    align-items: stretch !important;
+  }
+
+  .custom-filter-button-container lightning-button {
+    /* width: 100% !important; removed per SLDS linter */
+  }
+}
+
+/* Responsive Design */
+
+/* 13-inch screens (laptops) - Specific fix for refresh button */
+
+/* 13-inch screens with smaller resolution (1366x768) */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  /* Ensure the refresh button text is hidden on smaller screens */
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  /* Timeline specific responsive styles for tablets */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-6, 1.25rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-6, 1.25rem);
+    gap: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .smart-fields-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-item__actions {
+    opacity: 0.8;
+  }
+
+  .timeline-item:hover .timeline-item__actions {
+    opacity: 1;
+  }
+}
+
+/* Small screens (mobile landscape) */
+@media (max-width: 480px) {
+  /* Timeline specific responsive styles for small screens */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    margin-right: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-10, 2.25rem);
+    height: var(--timeline-g-sizing-10, 2.25rem);
+    min-width: var(--timeline-g-sizing-10, 2.25rem);
+    min-height: var(--timeline-g-sizing-10, 2.25rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-3, 0.75rem);
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-8, 1.75rem);
+    height: var(--timeline-g-sizing-8, 1.75rem);
+  }
+
+  .timeline-item__title-link {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+
+  .smart-fields-grid {
+    gap: var(--timeline-g-spacing-2, 0.375rem);
+  }
+
+  .smart-field {
+    padding: var(--timeline-g-spacing-2, 0.375rem);
+  }
+
+  .smart-field__label {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.6875rem);
+  }
+
+  .smart-field__value {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  /* Enhanced button responsiveness for very small screens */
+  .timeline-item__actions {
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    opacity: 1 !important;
+    display: flex !important;
+    width: auto !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    --timeline-c-button-radius-border: 0.25rem !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  /* Timeline specific responsive styles for very small screens */
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-2, 0.375rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-1, 0.25rem);
+    margin-right: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-11, 2.5rem);
+    height: var(--timeline-g-sizing-11, 2.5rem);
+    min-width: var(--timeline-g-sizing-11, 2.5rem);
+    min-height: var(--timeline-g-sizing-11, 2.5rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.6875rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-2, 0.5rem);
+    gap: var(--timeline-g-spacing-2, 0.375rem);
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-7, 1.5rem);
+    height: var(--timeline-g-sizing-7, 1.5rem);
+  }
+
+  .timeline-item__title-link {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  }
+
+  .smart-fields-grid {
+    gap: var(--timeline-g-spacing-1, 0.25rem);
+  }
+
+  .smart-field {
+    padding: var(--timeline-g-spacing-1, 0.25rem);
+  }
+
+  .smart-field__label {
+    font-size: var(--timeline-g-font-scale-neg-2, 0.625rem);
+  }
+
+  .smart-field__value {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  }
+
+  /* Enhanced button responsiveness for very small screens */
+  .timeline-item__actions {
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    opacity: 1 !important;
+    display: flex !important;
+    width: auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    --timeline-c-button-radius-border: 0.25rem !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  /* Force timeline responsiveness on very small screens */
+  .timeline-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    /* width: 100% !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+  }
+
+  .timeline-item__content {
+    /* width: 100% !important; removed per SLDS linter */
+    flex: none !important;
+  }
+
+  .timeline-item__header {
+    /* width: 100% !important; removed per SLDS linter */
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    flex-basis: 0 !important; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; /* Prevent wrapping */
+  }
+
+  .timeline-item__actions {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    min-width: fit-content !important; /* Ensure actions don't shrink */
+  }
+
+  .timeline-item__meta {
+    /* width: 100% !important; removed per SLDS linter */
+    text-align: left !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .timeline-item__actions {
+    opacity: 1 !important; /* Always show on touch devices */
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    display: flex !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    --timeline-c-button-radius-border: 0.25rem !important;
+    --timeline-c-button-text-color: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-text-color-hover: var(
+      --timeline-g-color-palette-blue-30,
+      #014486
+    ) !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon:active {
+    transform: scale(0.95) !important;
+    box-shadow: none !important;
+  }
+
+  /* Force button icon size override for touch devices */
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+}
+
+/* Force responsive buttons on all screen sizes */
+@media (max-width: 1024px) {
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    --timeline-c-button-radius-border: 0.25rem !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  /* Keep header from wrapping - actions stay on right */
+  .timeline-item__header {
+    flex-wrap: nowrap !important;
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    flex-basis: 0 !important; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important; /* Prevent wrapping */
+  }
+}
+
+/* Enhanced Modal Styles */
+.enhanced-modal {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-3, 0.75rem);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.enhanced-modal__header {
+  background: linear-gradient(
+    135deg,
+    var(--timeline-g-color-palette-neutral-95, #f8f9fa) 0%,
+    var(--timeline-g-color-palette-neutral-100, #ffffff) 100%
+  );
+  border-bottom: var(--timeline-g-sizing-border-1, 1px) solid #e5e5e5;
+  padding: var(--timeline-g-spacing-5, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.enhanced-modal__header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.enhanced-modal__icon {
+  /* width: 2.5rem; removed per SLDS linter - no replacement hook */
+  /* height: 2.5rem; removed per SLDS linter - no replacement hook */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.enhanced-modal__icon--call {
+  background: var(--timeline-g-color-palette-green-50, #0ba26d);
+}
+
+.enhanced-modal__icon--task {
+  background: var(--timeline-g-color-palette-blue-50, #0176d3);
+}
+
+.enhanced-modal__icon--contact {
+  background: var(--timeline-g-color-palette-purple-50, #8b5cf6);
+}
+
+.enhanced-modal__icon--event {
+  background: var(--timeline-g-color-palette-purple-50, #8b5cf6);
+}
+
+/* Let the Contact lookup dropdown extend outside the New Task card */
+.enhanced-modal--task {
+  overflow: visible;
+}
+
+.enhanced-modal--task .enhanced-modal__body {
+  overflow: visible;
+}
+
+.enhanced-modal__icon--email {
+  background: var(--timeline-g-color-palette-yellow-70, #f59e0b);
+}
+
+.enhanced-modal__title-section {
+  flex: 1;
+}
+
+.enhanced-modal__title {
+  font-size: var(--timeline-g-font-scale-4, 1.25rem);
+  font-weight: var(--timeline-g-font-weight-7, 700);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  margin: 0 0 0.25rem 0;
+  /* line-height: 1.2; removed per SLDS linter */
+}
+
+.enhanced-modal__subtitle {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+  margin: 0;
+  /* line-height: 1.3; removed per SLDS linter */
+}
+
+.enhanced-modal__close-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: 50%;
+  width: var(--timeline-g-sizing-9, 2rem);
+  height: var(--timeline-g-sizing-9, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+}
+
+.enhanced-modal__close-btn:hover {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border-color: var(--timeline-g-color-error-base-50, #ea001e);
+  color: var(--timeline-g-color-error-base-50, #ea001e);
+  transform: scale(1.05);
+}
+
+.enhanced-modal__body {
+  padding: var(--timeline-g-spacing-5, 1.5rem);
+  position: relative;
+  min-height: 8rem;
+}
+
+.enhanced-modal__form-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  padding: 1.5rem 0;
+}
+
+.enhanced-modal__form-fields--loading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.enhanced-modal__actions {
+  padding: 1rem 1.5rem;
+  background: var(--timeline-g-color-neutral-base-95, #f8f9fa);
+  /* border-top: 1px solid #e5e5e5; removed per SLDS linter - no replacement hook */
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Timeline Styling (matching standard Activities component) */
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-list__item {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.timeline-list__item_expandable {
+  border-left: var(--timeline-g-sizing-border-3, 3px) solid #e5e5e5;
+  padding-left: 1.5rem;
+  margin-left: 0.75rem;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(248, 249, 250, 0.4) 100%
+  );
+  border-radius: 0 0.5rem 0.5rem 0;
+  transition: all 0.3s ease;
+}
+
+.timeline-list__item_expandable.timeline-list__item_expandable_open {
+  border-left-color: var(--timeline-g-color-brand-base-50, #0176d3);
+  background: linear-gradient(
+    90deg,
+    rgba(1, 118, 211, 0.05) 0%,
+    rgba(248, 249, 250, 0.8) 100%
+  );
+  box-shadow: 0 2px 4px rgba(1, 118, 211, 0.1);
+}
+
+.title-section {
+  flex: 1;
+  /* min-width: 200px; removed per SLDS linter */
+}
+
+/* Timeline item styling */
+.timeline-list__item {
+  border-left: 2px solid #e5e5e5;
+  padding-left: 1.5rem;
+  margin-left: 0.75rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.timeline-list__item:last-child {
+  border-left: none;
+}
+
+/* Filters panel styling */
+.filters-panel {
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  background: var(--timeline-g-color-neutral-base-95, #f8f9fa);
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Activity Type Filter Styling */
+.activity-type-filter {
+  grid-column: 1 / -1; /* Span full width */
+}
+
+.activity-type-label {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.activity-type-checkboxes {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.checkbox-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.activity-checkbox {
+  width: var(--timeline-g-sizing-3, 16px);
+  height: var(--timeline-g-sizing-3, 16px);
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--timeline-g-color-brand-base-50, #0176d3);
+}
+
+.checkbox-label {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+  /* line-height: 1.2; removed per SLDS linter */
+}
+
+.checkbox-label:hover {
+  color: var(--timeline-g-color-brand-base-50, #0176d3);
+}
+
+.activity-checkbox:focus {
+  outline: var(--timeline-g-sizing-border-2, 2px) solid
+    var(--timeline-g-color-brand-base-50, #0176d3);
+  outline-offset: 2px;
+}
+
+.activity-checkbox:checked + .checkbox-label {
+  color: var(--timeline-g-color-brand-base-50, #0176d3);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+}
+
+.filters-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--timeline-g-spacing-4, 1rem);
+  /* border-top: 1px solid #e5e5e5; removed per SLDS linter - no replacement hook */
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hover effects for interactive elements */
+.timeline-list__item:hover {
+  background: var(--timeline-g-color-neutral-base-98, #fafbfc);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Email Management Styles */
+.email-compose-modal {
+  position: relative;
+  background: var(--timeline-g-color-neutral-base-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-2, 0.5rem);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.timeline-email-modal__header {
+  background: linear-gradient(
+    135deg,
+    var(--timeline-g-color-palette-blue-50, #0176d3) 0%,
+    var(--timeline-g-color-palette-blue-30, #014486) 100%
+  );
+  color: var(--timeline-g-color-palette-neutral-100, white);
+  border-bottom: none;
+  padding: var(--timeline-g-spacing-4, 1rem) var(--timeline-g-spacing-5, 1.5rem);
+}
+
+/* Email Form Styling - BEM */
+.timeline-email-modal__label {
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+}
+
+.email-composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.email-composer-tools__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #c9c9c9;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  color: #0176d3;
+  cursor: pointer;
+}
+
+.email-composer-tools__btn:hover,
+.email-composer-tools__btn:focus {
+  background: #f3f3f3;
+  border-color: #0176d3;
+  outline: none;
+}
+
+.email-composer-tools__btn lightning-icon {
+  --slds-c-icon-color-foreground: #0176d3;
+  --sds-c-icon-color-foreground-default: #0176d3;
+}
+
+.email-composer-tools__merge {
+  color: #0176d3;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.email-composer-file {
+  display: none;
+}
+
+.email-quick-text__preview {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.25rem;
+  background: #f8f9fa;
+  white-space: pre-wrap;
+  min-height: 4rem;
+}
+
+.email-preview__body {
+  border: 1px solid #e5e5e5;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  min-height: 6rem;
+  padding: 0.75rem;
+}
+
+.email-file-picker,
+.email-merge-picker {
+  max-width: 52rem;
+  width: min(52rem, 100%);
+  padding: 0;
+}
+
+.email-file-picker__title {
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+  color: #032d60;
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.email-file-picker__body {
+  display: flex;
+  min-height: 18rem;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.email-file-picker__nav {
+  width: 11rem;
+  flex: 0 0 11rem;
+  border-right: 1px solid #e5e5e5;
+  padding: 0.75rem;
+}
+
+.email-file-picker__upload,
+.email-file-picker__scope,
+.email-merge-picker__scope {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.25rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #181818;
+  text-align: left;
+  cursor: pointer;
+}
+
+.email-file-picker__upload {
+  margin-bottom: 0.75rem;
+  border-color: #747474;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.email-file-picker__scope.is-selected,
+.email-merge-picker__scope.is-selected {
+  background: #eef4ff;
+  color: #0b5cab;
+  border-left: 3px solid #0176d3;
+}
+
+.email-file-picker__list {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem;
+  overflow: auto;
+}
+
+.email-file-picker__search {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #c9c9c9;
+  border-radius: 0.25rem;
+}
+
+.email-file-picker__row,
+.email-merge-picker__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.15rem;
+}
+
+.email-file-picker__name,
+.email-merge-picker__label {
+  display: block;
+  color: #0b5cab;
+}
+
+.email-file-picker__detail {
+  display: block;
+  color: #706e6b;
+  font-size: 0.75rem;
+}
+
+.email-file-picker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.email-file-picker__cancel,
+.email-file-picker__add {
+  margin-left: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.email-file-picker__cancel {
+  border: 1px solid #747474;
+  background: #fff;
+}
+
+.email-file-picker__add {
+  border: 1px solid #0176d3;
+  background: #0176d3;
+  color: #fff;
+}
+
+.email-file-picker__add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.email-merge-picker__heading {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.email-merge-picker__label {
+  flex: 1;
+  color: #181818;
+}
+
+.email-merge-picker__badges {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.email-merge-picker__badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.25rem;
+  background: #ecebea;
+  color: #3e3e3c;
+  font-size: 0.7rem;
+}
+
+.email-template-menu {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 4.5rem;
+  z-index: 30;
+  width: 22rem;
+  max-height: 22rem;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #dddbda;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.email-template-menu__folders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0 0.75rem 0.45rem;
+}
+
+.email-template-menu__folder {
+  border: 1px solid #dddbda;
+  border-radius: 1rem;
+  background: #fff;
+  color: #181818;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+
+.email-template-menu__folder.is-selected {
+  background: #0176d3;
+  border-color: #0176d3;
+  color: #fff;
+}
+
+.email-template-menu__search,
+.email-template-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  background: #fff;
+  color: #181818;
+  text-align: left;
+}
+
+.email-template-menu__search {
+  background: #eef4ff;
+}
+
+.email-template-menu__heading {
+  margin: 0;
+  padding: 0.45rem 0.75rem 0.15rem;
+  color: #706e6b;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.email-template-menu__item:hover {
+  background: #f3f3f3;
+}
+
+.email-template-menu__empty {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  color: #706e6b;
+}
+
+.email-drafts-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 7, 7, 0.4);
+}
+
+.email-drafts-overlay__dialog {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-2, 0.5rem);
+  width: 100%;
+  max-width: 28rem;
+  max-height: 85%;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.timeline-container .email-drafts-load-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: auto !important;
+  min-height: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.5rem;
+  margin-left: 0.5rem;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+  background: var(--lwc-colorBrand, #0176d3);
+  color: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: 1px solid var(--lwc-colorBrand, #0176d3);
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: var(--timeline-g-font-weight-4, 400);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.timeline-container .email-drafts-load-btn:hover,
+.timeline-container .email-drafts-load-btn:focus {
+  background: var(--lwc-brandAccessibleActive, #014486);
+  border-color: var(--lwc-brandAccessibleActive, #014486);
+  color: var(--timeline-g-color-palette-neutral-100, #ffffff);
+}
+
+/* Button Styles */
+.btn {
+  padding: var(--timeline-g-spacing-1, 8px) var(--timeline-g-spacing-4, 16px);
+  border: none;
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  cursor: pointer;
+  font-size: var(--timeline-g-font-scale-1, 14px);
+  transition: background-color 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+/* Styles pour l'affichage des emails / Log a Call reference line */
+.timeline-item__activity-summary {
+  margin: 0.25rem 0.5rem 0;
+  padding: 0;
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-4, 400);
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-detail-grid {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--timeline-g-color-palette-neutral-95, #f3f3f3);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-90, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  padding: var(--timeline-g-spacing-2, 0.75rem);
+  margin-top: var(--timeline-g-spacing-1, 0.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.email-detail-grid .smart-field {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.email-detail-grid .smart-field__value,
+.email-detail-grid .smart-field__value--link,
+.email-detail-grid .smart-field__value--multiline {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.email-message-body {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  max-height: 12rem;
+  overflow-y: auto;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  padding: 0.5rem 0.75rem;
+  white-space: pre-wrap;
+}
+
+/* Search and Owner Alignment */
+.search-field {
+  flex: 1;
+  margin-right: 1rem;
+  min-width: 0; /* Allow flex item to shrink */
+}
+
+.owner-search-field {
+  flex: 1;
+  min-width: 0; /* Allow flex item to shrink */
+}
+
+/* Ensure filters-grid displays items horizontally */
+.filters-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* Object Type and Custom Filter Alignment */
+.object-type-field {
+  flex: 1;
+  margin-right: 1rem;
+}
+
+.custom-filter-button-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 1.5rem; /* Align with the input field, not the label */
+}
+
+.custom-filter-button-container lightning-button {
+  margin-bottom: 0;
+}
+
+/* Modern Timeline Styles */
+.modern-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* Force responsive timeline on all devices */
+@media (max-width: 1024px) {
+  .modern-timeline {
+    gap: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .timeline-section {
+    border-radius: var(--timeline-g-radius-border-2, 0.5rem);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-4, 1rem);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__content {
+    /* width: 100% removed per SLDS linter */
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    margin-right: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-11, 2.5rem);
+    height: var(--timeline-g-sizing-11, 2.5rem);
+    min-width: var(--timeline-g-sizing-11, 2.5rem);
+    min-height: var(--timeline-g-sizing-11, 2.5rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-2, 1rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-4, 1rem);
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-item__indicator {
+    align-self: flex-start;
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-9, 2rem);
+    height: var(--timeline-g-sizing-9, 2rem);
+  }
+
+  .timeline-item__content {
+    /* width: 100% removed per SLDS linter */
+  }
+
+  .timeline-item__header {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    /* width: 100% removed per SLDS linter */
+    flex-wrap: nowrap;
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    flex-basis: 0; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* Prevent wrapping */
+  }
+
+  .timeline-item__meta {
+    text-align: left;
+    /* width: 100% removed per SLDS linter */
+  }
+
+  /* Force actions to be visible and responsive */
+  .timeline-item__actions {
+    opacity: 1 !important;
+    display: flex !important;
+    gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin-top: 0 !important;
+    width: auto !important;
+    margin-left: auto !important;
+    align-self: flex-start !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    width: auto !important;
+    height: auto !important;
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: none !important;
+    --timeline-c-button-color-background: transparent !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: none !important;
+    --timeline-c-button-radius-border: 0.25rem !important;
+    --timeline-c-button-text-color: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-text-color-hover: var(
+      --timeline-g-color-palette-blue-30,
+      #014486
+    ) !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+
+  .timeline-item__actions lightning-button-icon:hover {
+    transform: translateY(-1px) !important;
+    background: transparent !important; /* Remove gray background on hover */
+    box-shadow: none !important; /* Remove hover shadow */
+    --timeline-c-button-color-background-hover: transparent !important; /* Ensure no hover background */
+  }
+
+  .timeline-item__actions lightning-button-icon:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important; /* Remove shadow from active state */
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: var(
+      --timeline-g-sizing-7,
+      1.5rem
+    ) !important; /* 1.5x the original 1rem size */
+    height: var(--timeline-g-sizing-7, 1.5rem) !important;
+  }
+}
+
+.timeline-section {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-2, 0.5rem);
+  overflow: hidden;
+}
+
+.timeline-section:hover {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+}
+
+.timeline-section-header {
+  background: var(--timeline-g-color-palette-neutral-95, #f8f9fa);
+  border-bottom: var(--timeline-g-sizing-border-1, 1px) solid #e5e5e5;
+  padding: var(--timeline-g-spacing-1, 0.25rem)
+    var(--timeline-g-spacing-3, 0.75rem);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.timeline-section-header:hover {
+  background: linear-gradient(
+    135deg,
+    var(--timeline-g-color-palette-neutral-95, #f1f3f4) 0%,
+    var(--timeline-g-color-palette-neutral-95, #f8f9fa) 100%
+  );
+}
+
+.timeline-section-header__content {
+  display: flex;
+  align-items: center;
+  gap: var(--timeline-g-spacing-2, 0.5rem);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.timeline-section-header__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--timeline-g-spacing-2, 0.5rem);
+  flex-shrink: 0;
+  min-width: fit-content;
+  margin-right: var(--timeline-g-spacing-3, 0.75rem);
+}
+
+.timeline-section-header__chevron {
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  width: var(--timeline-g-sizing-5, 1rem);
+  height: var(--timeline-g-sizing-5, 1rem);
+}
+
+.timeline-section-header__icon-bg {
+  display: none;
+  /* Flat SLDS-style icon container — matches main header */
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  align-items: center;
+  justify-content: center;
+  background: var(--lwc-colorBrand, #0176d3);
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+}
+
+.timeline-section-header__icon-bg--month {
+  background: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-section-header__icon-bg--urgent {
+  /* Flat SLDS error token — no gradient / shadow */
+  background: var(--slds-g-color-error-base-40, #ea001e);
+}
+
+.timeline-section-header__icon-bg lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--lwc-colorTextInverse, #ffffff);
+  --slds-c-icon-color-foreground: var(--lwc-colorTextInverse, #ffffff);
+  --slds-c-icon-color-background: transparent;
+}
+
+.timeline-section-header__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.timeline-section-header__title {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  margin: 0;
+  /* line-height: 1.3; removed per SLDS linter */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.timeline-section-header__subtitle {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+  margin: 0;
+  /* line-height: 1.4; removed per SLDS linter */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.timeline-section-header__badge {
+  background: var(--timeline-g-color-neutral-base-95, #f8f9fa);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-radius: var(--timeline-g-radius-border-4, 1rem);
+  padding: 0 0.5rem;
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  min-width: 1.25rem;
+  text-align: center;
+}
+
+.timeline-section-header__badge--urgent {
+  background: var(--slds-g-color-error-base-40, #ea001e);
+  color: var(--lwc-colorTextInverse, #ffffff);
+  border-color: var(--slds-g-color-error-base-40, #ea001e);
+}
+
+.timeline-section-content {
+  padding: 0;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+}
+
+.timeline-item {
+  display: flex;
+  gap: var(--timeline-g-spacing-2, 0.375rem);
+  padding: 0.375rem 0.75rem;
+  border-bottom: var(--timeline-g-sizing-border-1, 1px) solid #f0f0f0;
+  transition: all 0.2s ease;
+  position: relative;
+  /* width: 100% removed per SLDS linter */
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.timeline-item:last-child {
+  border-bottom: none;
+}
+
+.timeline-item:hover {
+  background: var(--timeline-g-color-neutral-base-98, #fafbfc);
+  box-shadow: none !important; /* Remove hover shadow */
+}
+
+.timeline-item--urgent {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 107, 107, 0.05) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  border-left: var(--timeline-g-sizing-border-3, 3px) solid #ff6b6b;
+}
+
+.timeline-item--urgent:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 107, 107, 0.08) 0%,
+    rgba(248, 249, 250, 1) 100%
+  );
+  box-shadow: none !important; /* Remove hover shadow */
+}
+
+.timeline-item__indicator {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.timeline-item__icon {
+  /* Use min-width/min-height as SLDS compliant alternative */
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 1px 3px rgba(102, 126, 234, 0.25);
+  transition: all 0.2s ease;
+}
+
+/* Ensure the lightning-icon inside is visible */
+.timeline-item__icon lightning-icon {
+  --timeline-c-icon-color-foreground: var(
+    --timeline-g-color-palette-neutral-100,
+    #ffffff
+  ) !important;
+}
+
+.timeline-item__icon--urgent {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.25);
+}
+
+.timeline-item__icon--urgent lightning-icon {
+  --timeline-c-icon-color-foreground: var(
+    --timeline-g-color-palette-neutral-100,
+    #ffffff
+  ) !important;
+}
+
+.timeline-item:hover .timeline-item__icon {
+  transform: scale(1); /* Remove scale on hover */
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.25); /* Keep original shadow */
+}
+
+.timeline-item:hover .timeline-item__icon--urgent {
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.25); /* Keep original shadow */
+}
+
+.timeline-item__content {
+  flex: 1;
+  min-width: 0;
+  /* max-width: 100%; removed per SLDS linter */
+  /* width: 100% removed per SLDS linter */
+  overflow: visible;
+}
+
+.timeline-item__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--timeline-g-spacing-2, 0.5rem);
+  margin-bottom: 0.125rem;
+  /* width: 100% removed per SLDS linter */
+  min-width: 0;
+  /* max-width: 100%; removed per SLDS linter */
+  flex-wrap: nowrap; /* Prevent wrapping - keep actions on same line */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.timeline-item__title {
+  flex: 1 1 auto;
+  margin: 0;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  flex-direction: row;
+  flex-basis: 0; /* Allow title to shrink to make room for actions */
+}
+
+.timeline-item:focus-within,
+.timeline-item:focus-within .timeline-item__content {
+  overflow: visible !important;
+  z-index: 5;
+}
+
+.timeline-container:has(.timeline-item__actions:focus-within),
+.timeline-section:has(.timeline-item__actions:focus-within) {
+  overflow: visible !important;
+}
+
+.timeline-item:focus-within .timeline-item__actions {
+  opacity: 1 !important;
+}
+
+.timeline-item__task-checkbox {
+  flex-shrink: 0;
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.timeline-item__title-link {
+  color: var(--timeline-g-color-brand-base-50, #0176d3);
+  text-decoration: none;
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  /* line-height: 1.4; removed per SLDS linter */
+  transition: color 0.2s ease;
+  display: block; /* Ensure it takes full width and wraps properly */
+  /* width: 100% removed per SLDS linter */
+  min-width: 0; /* Allow link to shrink */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Prevent wrapping - use ellipsis instead */
+}
+
+.timeline-item__title-link:hover {
+  color: var(--timeline-g-color-brand-base-40, #014486);
+  text-decoration: underline;
+}
+
+.timeline-item__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: var(--timeline-g-spacing-1, 0.125rem)
+    var(--timeline-g-spacing-2, 0.5rem);
+  border-radius: var(--timeline-g-radius-border-3, 0.75rem);
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  flex-shrink: 0; /* Prevent status badge from shrinking */
+  white-space: nowrap; /* Keep badge text on one line */
+}
+
+.timeline-item__status--overdue {
+  background: #ff6b6b !important;
+  background-color: #ff6b6b !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(255, 107, 107, 0.3);
+  gap: var(--timeline-g-spacing-2, 0.375rem) !important;
+  /* padding: 0.25rem 0.625rem !important; removed per SLDS linter - no replacement hook */
+  margin-left: 0;
+  margin-top: 0;
+  align-self: center;
+  border-radius: var(--timeline-g-radius-border-3, 0.75rem);
+  display: inline-flex !important;
+}
+
+.timeline-item__status--overdue lightning-icon {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+
+.timeline-item__meta {
+  flex-shrink: 0;
+  text-align: right;
+  min-width: fit-content; /* Ensure meta doesn't get squished */
+  margin-left: 0.5rem; /* Add spacing from title */
+  order: 2; /* Ensure meta appears after title */
+}
+
+/* When title has overdue badge, keep date on the same row */
+.timeline-item__header:has(.timeline-item__status--overdue) {
+  flex-wrap: nowrap;
+}
+
+.timeline-item__header:has(.timeline-item__status--overdue)
+  .timeline-item__meta {
+  text-align: right;
+  margin-left: 0.5rem;
+  margin-top: 0;
+  order: 2;
+}
+
+.timeline-item__date {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: var(--timeline-g-color-neutral-base-50, #706e6b);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  white-space: nowrap;
+  display: block; /* Ensure date is on its own line if needed */
+}
+
+.timeline-item__date--urgent {
+  color: #ff6b6b;
+  font-weight: var(--timeline-g-font-weight-6, 600);
+}
+
+.timeline-item__actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--timeline-g-spacing-1, 0.25rem) !important;
+  margin-left: auto !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.timeline-item:hover .timeline-item__actions {
+  opacity: 1;
+}
+
+.timeline-item__actions lightning-button-icon {
+  --timeline-c-button-color-border: none;
+  --timeline-c-button-color-background: transparent;
+  --timeline-c-button-color-background-hover: transparent;
+  --timeline-c-button-color-border-hover: none;
+  --timeline-c-button-radius-border: 0.25rem;
+  /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+  width: auto;
+  height: auto;
+  padding: var(--timeline-g-spacing-1, 0.25rem);
+  transition: all 0.15s ease;
+  /* min-width: 44px; removed per SLDS linter - Minimum touch target size for accessibility */
+  /* min-height: 44px; removed per SLDS linter */
+  border: none !important;
+  background: transparent !important;
+}
+
+.timeline-item__actions lightning-button-icon:hover {
+  transform: translateY(-1px);
+  background: transparent !important; /* Remove gray background on hover */
+  box-shadow: none !important; /* Remove hover shadow */
+  --timeline-c-button-color-background-hover: transparent !important; /* Ensure no hover background */
+}
+
+.timeline-item__actions lightning-button-icon lightning-icon {
+  width: 1.5rem; /* 1.5x the original size */
+  height: 1.5rem;
+}
+
+/* Styles spécifiques pour les différents types de boutons */
+.timeline-item__actions lightning-button-icon[data-icon-name*="chevron"]:hover {
+  --timeline-c-button-color-background-hover: transparent;
+  --timeline-c-button-color-border-hover: #b0b0b0;
+}
+
+.timeline-item__actions lightning-button-icon[data-icon-name*="edit"]:hover {
+  --timeline-c-button-color-background-hover: transparent;
+  --timeline-c-button-color-border-hover: #4caf50;
+}
+
+.timeline-item__actions lightning-button-icon[data-icon-name*="delete"]:hover {
+  --timeline-c-button-color-background-hover: transparent;
+  --timeline-c-button-color-border-hover: #f44336;
+}
+
+.timeline-item__smart-fields {
+  margin-top: 0.25rem;
+  padding: var(--timeline-g-spacing-2, 0.5rem);
+  background: var(--timeline-g-color-neutral-base-98, #fafafa);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+}
+
+.smart-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Primary row: Description | Owner — side by side to save vertical space */
+.smart-fields-row--primary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  grid-column: 1 / -1;
+  align-items: start;
+}
+
+.smart-fields-row--primary .smart-field--description {
+  grid-column: auto;
+  min-width: 0;
+}
+
+.smart-fields-row--primary .smart-field--description .smart-field__value,
+.smart-fields-row--primary
+  .smart-field--description
+  .smart-field__value--truncated,
+.smart-fields-row--primary
+  .smart-field--description
+  .smart-field__value--multiline {
+  min-height: 0;
+  max-height: 4.5rem;
+  height: auto;
+}
+
+.smart-fields-row--primary .smart-field {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .smart-fields-row--primary {
+    grid-template-columns: 1fr;
+  }
+}
+
+.smart-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.smart-field__label {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.smart-field__value {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+}
+
+.smart-field__value--multiline {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 320px; /* Slightly larger for readable body/rich text */
+  min-height: 4.5rem;
+  overflow-y: auto;
+  padding: var(--timeline-g-spacing-2, 0.5rem);
+  background: var(--timeline-g-color-neutral-base-98, #fafafa);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  font-family: "Salesforce Sans", Arial, sans-serif;
+  /* line-height: 1.4; removed per SLDS linter */
+}
+
+/* Truncated multiline: show more lines so body text stays readable */
+.smart-field__value--truncated {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+  height: calc(1.4em * 8); /* ~8 lines (was 3) */
+  max-height: calc(1.4em * 8);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--timeline-g-spacing-2, 0.5rem);
+  background: var(--timeline-g-color-neutral-base-98, #fafafa);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  font-family: "Salesforce Sans", Arial, sans-serif;
+  /* line-height: 1.4; removed per SLDS linter */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+  text-overflow: ellipsis;
+}
+
+/* Remove hover background on field values (user request: no hover effect on fields) */
+.smart-field__value--truncated:hover {
+  background: var(--timeline-field-hover-background) !important;
+  border-color: var(--timeline-field-hover-border) !important;
+}
+
+.smart-field__value--link {
+  color: var(--timeline-g-color-brand-base-50, #0176d3) !important;
+  text-decoration: none;
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: var(--timeline-g-radius-border-1, 0.125rem);
+  padding: var(--timeline-padding-tiny, 1px) var(--timeline-padding-micro, 2px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: inline-block;
+}
+
+.smart-field__value--link:hover {
+  color: var(--timeline-g-color-palette-blue-30, #014486) !important;
+  text-decoration: underline;
+  background-color: rgba(1, 118, 211, 0.1);
+  box-shadow: 0 1px 3px rgba(1, 118, 211, 0.2);
+}
+
+/* Clickable links for key fields */
+.key-field__value--link {
+  color: var(--timeline-g-color-brand-base-50, #0176d3) !important;
+  text-decoration: none;
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: var(--timeline-g-radius-border-1, 0.125rem);
+  padding: var(--timeline-padding-tiny, 1px) var(--timeline-padding-micro, 2px);
+  display: inline-block;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Ensure date/time values display horizontally */
+.key-field__value lightning-formatted-date-time,
+.timeline-item__key-fields lightning-formatted-date-time {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.key-field__value--link:hover {
+  color: var(--timeline-g-color-palette-blue-30, #014486) !important;
+  text-decoration: underline;
+  background-color: rgba(1, 118, 211, 0.1);
+  box-shadow: 0 1px 3px rgba(1, 118, 211, 0.2);
+}
+
+/* Remove hover/selection effect on key and smart field values (STATUS, PRIORITY, etc.) */
+.timeline-item__key-fields .key-field,
+.timeline-item__key-fields .key-field__value,
+.timeline-item__smart-fields .smart-field,
+.timeline-item__smart-fields .smart-field__value {
+  transition: none;
+}
+.timeline-item__key-fields .key-field:hover,
+.timeline-item__key-fields .key-field__value:hover,
+.timeline-item__smart-fields .smart-field:hover,
+.timeline-item__smart-fields .smart-field__value:hover {
+  background: var(--timeline-field-hover-background) !important;
+  box-shadow: var(--timeline-g-shadow-none, none) !important;
+  border-color: var(--timeline-field-hover-border) !important;
+}
+.timeline-item__key-fields lightning-formatted-date-time:hover,
+.timeline-item__smart-fields lightning-formatted-date-time:hover {
+  background: var(--timeline-field-hover-background) !important;
+}
+.timeline-item__key-fields .key-field__value span:hover,
+.timeline-item__smart-fields .smart-field__value span:hover {
+  background: var(--timeline-field-hover-background) !important;
+}
+.timeline-item__key-fields .key-field:focus-within,
+.timeline-item__key-fields .key-field__value:focus,
+.timeline-item__smart-fields .smart-field:focus-within,
+.timeline-item__smart-fields .smart-field__value:focus {
+  background: var(--timeline-field-hover-background) !important;
+  box-shadow: var(--timeline-g-shadow-none, none) !important;
+  outline: none !important;
+}
+
+/* Hover tooltips for truncated text */
+.key-field__value,
+.smart-field__value {
+  position: relative;
+}
+
+/* User request: no black box on hover - disable custom tooltip; native title still works */
+.key-field__value[title]:hover::after,
+.smart-field__value[title]:hover::after {
+  content: none;
+  display: none !important;
+}
+
+.key-field__value[title]:hover::before,
+.smart-field__value[title]:hover::before {
+  content: none;
+  display: none !important;
+}
+
+.smart-field--description {
+  /* Sit beside Owner in the grid — do not force a full-width second row */
+  min-width: 0;
+}
+
+.smart-field--description .smart-field__label {
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .smart-field--description {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Key Fields Styles (collapsed view) */
+.timeline-item__key-fields {
+  margin-top: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--timeline-g-color-neutral-base-98, #fafafa);
+  border-radius: 0.25rem;
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  border-left: var(--timeline-g-sizing-border-3, 3px) solid
+    var(--timeline-g-color-brand-base-50, #0176d3);
+  /* width: 100% removed per SLDS linter */
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Overdue items should have red border */
+.timeline-item--urgent .timeline-item__key-fields {
+  border-left-color: #ff6b6b;
+}
+
+/* Ensure overdue items have proper layout */
+.timeline-item--urgent .key-field,
+.timeline-item--urgent .key-field__value {
+  min-width: 0; /* Allow flexible sizing */
+}
+
+.timeline-item--urgent .key-field__value {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.key-fields-row {
+  display: flex;
+  gap: var(--timeline-g-spacing-3, 0.75rem);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  /* width: 100% removed per SLDS linter */
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.key-field {
+  display: flex;
+  flex-direction: row; /* Label and value on one line to save vertical space */
+  align-items: baseline;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+  min-width: 0; /* Allow fields to shrink in small spaces */
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* For small containers, ensure proper sizing */
+@media (max-width: 1200px) {
+  .key-field {
+    flex: 1 1 calc(50% - 0.375rem);
+    min-width: 0;
+    max-width: calc(50% - 0.375rem);
+  }
+}
+
+/* For very small containers, stack fields vertically */
+@media (max-width: 600px) {
+  .key-fields-row {
+    flex-direction: column;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .key-field {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.key-field__label {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: var(--timeline-g-color-neutral-base-30, #3e3e3c);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.key-field__value {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-weight: var(--timeline-g-font-weight-5, 500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-wrap: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: inline;
+  width: auto;
+  box-sizing: border-box;
+}
+
+/* Task High priority only: red boule before title (emails have no color dots). */
+.timeline-item__priority-flag {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  margin-left: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  animation: none;
+}
+
+/* Animation for high priority */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design for Intermediate/Constrained Widths (e.g., sidebars, right panels) */
+@media (max-width: 1200px) {
+  /* Prevent overlap when component is in constrained space */
+  .timeline-item__header {
+    flex-wrap: nowrap; /* Keep actions on same line */
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-basis: 0; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* Prevent wrapping */
+  }
+
+  .timeline-item__meta {
+    flex: 0 0 auto;
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+
+  /* Ensure overdue badge doesn't cause issues */
+  .timeline-item__status--overdue {
+    margin-left: 0.5rem;
+  }
+
+  /* Fix key-field layout for constrained widths - match bottom card style */
+  .key-fields-row {
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .key-field {
+    /* Already column layout by default, just adjust sizing for constrained widths */
+    /* min-width: 140px; removed per SLDS linter */ /* Ensure minimum width to prevent character stacking */
+    max-width: calc(
+      50% - 0.75rem
+    ); /* Allow two fields per row in constrained space */
+  }
+
+  /* Ensure date/time values stay on one line */
+  .key-field__value lightning-formatted-date-time {
+    white-space: nowrap;
+    display: inline-block;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modern-timeline {
+    gap: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .timeline-section-header {
+    padding: var(--timeline-g-spacing-4, 1rem);
+  }
+
+  .timeline-section-header__content {
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon {
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    margin-right: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-section-header__icon-bg {
+    width: var(--timeline-g-sizing-11, 2.5rem);
+    height: var(--timeline-g-sizing-11, 2.5rem);
+    min-width: var(--timeline-g-sizing-11, 2.5rem);
+    min-height: var(--timeline-g-sizing-11, 2.5rem);
+  }
+
+  .timeline-section-header__title {
+    font-size: var(--timeline-g-font-scale-2, 1rem);
+  }
+
+  .timeline-section-header__subtitle {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+
+  .timeline-item {
+    padding: var(--timeline-g-spacing-4, 1rem);
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+  }
+
+  .timeline-item__icon {
+    width: var(--timeline-g-sizing-9, 2rem);
+    height: var(--timeline-g-sizing-9, 2rem);
+  }
+
+  .timeline-item__header {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+    flex-wrap: nowrap;
+  }
+
+  .timeline-item__meta {
+    text-align: left;
+  }
+
+  .timeline-item__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    flex-basis: 0; /* Allow title to shrink */
+  }
+
+  .timeline-item__title-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* Prevent wrapping */
+  }
+
+  .timeline-item__actions {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .key-fields-row {
+    flex-direction: column;
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+    align-items: flex-start;
+  }
+
+  .key-field {
+    /* width: 100% removed per SLDS linter */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--timeline-g-spacing-1, 0.25rem);
+  }
+
+  .key-field__label {
+    margin-top: 0;
+    /* width: 100% removed per SLDS linter */
+  }
+
+  .key-field__value {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    overflow: visible;
+    text-overflow: clip;
+    /* width: 100% removed per SLDS linter */
+    display: block;
+    /* line-height: 1.4; removed per SLDS linter */
+  }
+
+  /* Ensure date/time values stay on one line on mobile */
+  .key-field__value lightning-formatted-date-time {
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .timeline-item__key-fields {
+    padding: var(--timeline-g-spacing-2, 0.625rem);
+    overflow: visible;
+  }
+
+  /* Smart Fields Grid Responsive */
+  .smart-fields-grid {
+    grid-template-columns: 1fr;
+    gap: var(--timeline-g-spacing-2, 0.5rem);
+  }
+
+  .smart-field {
+    padding: var(--timeline-g-spacing-2, 0.5rem);
+    background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+    border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+    border: var(--timeline-g-sizing-border-1, 1px) solid
+      var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  }
+
+  .smart-field--description {
+    grid-column: 1;
+  }
+
+  /* Timeline Item Actions Responsive - Enhanced for better touch interaction */
+  .timeline-item__actions {
+    opacity: 1 !important; /* Always show on mobile for better UX */
+    flex-wrap: wrap;
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+    margin-left: 0;
+    margin-top: 0.75rem;
+    justify-content: flex-start;
+    padding: var(--timeline-g-spacing-2, 0.5rem);
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: var(--timeline-g-radius-border-2, 0.5rem);
+    border: var(--timeline-g-sizing-border-1, 1px) solid
+      var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+    display: flex !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    /* width: 2.5rem !important; removed per SLDS linter - no replacement hook */
+    /* height: 2.5rem !important; removed per SLDS linter - no replacement hook */
+    /* min-width: 44px !important; removed per SLDS linter */
+    /* min-height: 44px !important; removed per SLDS linter */
+    /* Removed unsupported SLDS 2 hooks: --timeline-c-button-spacing-inline-start and --timeline-c-button-spacing-inline-end */
+    --timeline-c-button-color-border: var(--timeline-g-sizing-border-1, 1px)
+      solid var(--timeline-g-color-palette-neutral-85, #d0d0d0) !important;
+    --timeline-c-button-color-background: var(
+      --timeline-g-color-palette-neutral-100,
+      #ffffff
+    ) !important;
+    --timeline-c-button-color-background-hover: transparent !important;
+    --timeline-c-button-color-border-hover: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-radius-border: 0.375rem !important;
+    --timeline-c-button-sizing-border: var(
+      --timeline-g-sizing-border-1,
+      1px
+    ) !important;
+    --timeline-c-button-text-color: var(
+      --timeline-g-color-brand-base,
+      #0176d3
+    ) !important;
+    --timeline-c-button-text-color-hover: var(
+      --timeline-g-color-palette-blue-30,
+      #014486
+    ) !important;
+    box-shadow: none !important; /* Remove shadow from action icons */
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .timeline-item__actions lightning-button-icon:hover {
+    transform: translateY(-1px) !important;
+    background: transparent !important; /* Remove gray background on hover */
+    box-shadow: none !important; /* Remove hover shadow */
+    --timeline-c-button-color-background-hover: transparent !important; /* Ensure no hover background */
+  }
+
+  .timeline-item__actions lightning-button-icon:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important; /* Remove shadow from active state */
+  }
+
+  /* Force button icon size override */
+  .timeline-item__actions lightning-button-icon {
+    padding: var(
+      --timeline-g-spacing-3,
+      0.75rem
+    ) !important; /* Increased padding for more space between border and icon */
+  }
+
+  .timeline-item__actions lightning-button-icon lightning-icon {
+    width: 1.5rem !important; /* 1.5x the original 1rem size */
+    height: 1.5rem !important;
+  }
+
+  /* Force timeline item to be fully responsive */
+  .timeline-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    /* width: 100% !important; removed per SLDS linter */
+  }
+
+  .timeline-item__content {
+    /* width: 100% !important; removed per SLDS linter */
+    flex: none !important;
+  }
+
+  .timeline-item__header {
+    /* width: 100% !important; removed per SLDS linter */
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .timeline-item__title {
+    /* width: 100% !important; removed per SLDS linter */
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .timeline-item__meta {
+    /* width: 100% !important; removed per SLDS linter */
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-top: 0.5rem !important;
+  }
+
+  /* Timeline Section Header Badge Responsive */
+  .timeline-section-header__badge {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+    padding: var(--timeline-g-spacing-1, 0.25rem)
+      var(--timeline-g-spacing-2, 0.5rem);
+    min-width: var(--timeline-g-sizing-7, 1.5rem);
+    height: var(--timeline-g-sizing-7, 1.5rem);
+  }
+
+  /* Timeline Item Status Badge Responsive */
+  .timeline-item__status {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+    padding: var(--timeline-g-spacing-1, 0.25rem)
+      var(--timeline-g-spacing-2, 0.5rem);
+    margin-top: 0.25rem;
+    margin-left: 0; /* Reset margin on mobile */
+  }
+
+  /* Timeline Item Title Link Responsive */
+  .timeline-item__title-link {
+    font-size: var(--timeline-g-font-scale-1, 0.875rem);
+    /* line-height: 1.3; removed per SLDS linter */
+    word-break: break-word;
+  }
+}
+
+/* User Record Notice Styles */
+.user-record-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: var(--timeline-g-spacing-2, 0.5rem)
+    var(--timeline-g-spacing-3, 0.75rem);
+  background: var(--timeline-g-color-palette-cloud-blue-98, #f0f7ff);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-cloud-blue-70, #90caf9);
+  border-left: var(--timeline-g-sizing-border-2, 3px) solid
+    var(--timeline-g-color-palette-cloud-blue-60, #2196f3);
+  border-radius: var(--timeline-g-radius-border-1, 0.25rem);
+  margin-top: 0;
+  /* max-width: 600px; removed per SLDS linter */
+}
+
+@keyframes slideInNotice {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-record-notice__icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--timeline-g-color-palette-cloud-blue-60, #2196f3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-record-notice__icon lightning-icon {
+  --timeline-c-icon-color-foreground: var(
+    --timeline-g-color-palette-neutral-100,
+    #ffffff
+  ) !important;
+}
+
+.user-record-notice__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-record-notice__title {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: #1565c0;
+  margin: 0 0 0.125rem 0;
+  /* line-height: 1.3; removed per SLDS linter */
+}
+
+.user-record-notice__message {
+  font-size: var(--timeline-g-font-scale-neg-1, 0.75rem);
+  color: #0d47a1;
+  margin: 0;
+  /* line-height: 1.5; removed per SLDS linter */
+}
+
+/* Responsive for User Record Notice */
+@media (max-width: 768px) {
+  .user-record-notice {
+    padding: var(--timeline-g-spacing-4, 1rem);
+    gap: var(--timeline-g-spacing-3, 0.75rem);
+    /* max-width: 100%; removed per SLDS linter */
+  }
+
+  .user-record-notice__icon {
+    width: var(--timeline-g-sizing-8, 1.75rem);
+    height: var(--timeline-g-sizing-8, 1.75rem);
+  }
+
+  .user-record-notice__title {
+    font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  }
+
+  .user-record-notice__message {
+    font-size: var(--timeline-g-font-scale-neg-1, 0.8125rem);
+  }
+}
+
+/* Clean message content display - HTML tags are now stripped in JavaScript */
+.smart-field__value--multiline {
+  font-family: "Salesforce Sans", Arial, sans-serif !important;
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  max-height: 320px !important; /* Slightly larger for readable body/rich text */
+  min-height: 4.5rem !important;
+  overflow-y: auto !important;
+  padding: var(--timeline-g-spacing-2, 0.5rem) !important;
+  background: var(--timeline-g-color-neutral-base-98, #fafafa) !important;
+  border-radius: 0.25rem !important;
+  border: var(--timeline-g-sizing-border-1, 1px) solid #e5e5e5 !important;
+  /* line-height: 1.4 removed per SLDS linter */
+  color: var(--timeline-g-color-neutral-base-10, #181818) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+}
+
+/* Enhanced Modal Styles */
+.enhanced-modal {
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border-radius: var(--timeline-g-radius-border-3, 0.75rem);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: var(--timeline-g-sizing-border-1, 1px) solid
+    var(--timeline-g-color-palette-neutral-95, #e5e5e5);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.enhanced-modal__header {
+  background: linear-gradient(
+    135deg,
+    var(--timeline-g-color-palette-neutral-95, #f8f9fa) 0%,
+    var(--timeline-g-color-palette-neutral-100, #ffffff) 100%
+  );
+  border-bottom: var(--timeline-g-sizing-border-1, 1px) solid #e5e5e5;
+  padding: var(--timeline-g-spacing-6, 1.25rem)
+    var(--timeline-g-spacing-7, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.enhanced-modal__header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.enhanced-modal__icon {
+  /* width: 2.5rem; removed per SLDS linter - no replacement hook */
+  /* height: 2.5rem; removed per SLDS linter - no replacement hook */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.enhanced-modal__icon--call {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.enhanced-modal__icon--task {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.enhanced-modal__icon--contact {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+}
+
+.enhanced-modal__icon--event {
+  background: linear-gradient(135deg, #6f42c1 0%, #5a2d91 100%);
+}
+
+.enhanced-modal__icon--email {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.enhanced-modal__title-section {
+  flex: 1;
+}
+
+.enhanced-modal__title {
+  font-size: var(--timeline-g-font-scale-4, 1.25rem);
+  font-weight: var(--timeline-g-font-weight-6, 600);
+  color: #2c3e50;
+  margin: 0;
+  /* line-height: 1.3; removed per SLDS linter */
+}
+
+.enhanced-modal__subtitle {
+  font-size: var(--timeline-g-font-scale-1, 0.875rem);
+  color: #6c757d;
+  margin: var(--timeline-g-spacing-1, 0.25rem) 0 0 0;
+  /* line-height: 1.4; removed per SLDS linter */
+}
+
+.enhanced-modal__close-btn {
+  background: none;
+  border: none;
+  padding: var(--timeline-g-spacing-2, 0.5rem);
+  border-radius: 50%;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enhanced-modal__close-btn:hover {
+  background: var(--timeline-g-color-palette-neutral-95, #f8f9fa);
+  color: #495057;
+  transform: scale(1.05);
+}
+
+.enhanced-modal__body {
+  padding: var(--timeline-g-spacing-5, 1.5rem);
+}
+
+.enhanced-modal__actions {
+  background: var(--timeline-g-color-palette-neutral-95, #f8f9fa);
+  /* border-top: 1px solid #e5e5e5; removed per SLDS linter - no replacement hook */
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.timeline-view-all-controls {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.timeline-view-all__total {
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  color: var(--timeline-g-color-neutral-base-30, #444) !important;
+  white-space: nowrap !important;
+  line-height: 1.5rem;
+}
+
+.timeline-container .timeline-view-all__page-size {
+  position: relative !important;
+  width: 5.5rem !important;
+  min-width: 5.5rem !important;
+  max-width: 6rem !important;
+  display: inline-block !important;
+  z-index: 30;
+}
+
+.timeline-view-all__page-size-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 0 0.5rem;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  border: 1px solid var(--slds-g-color-border-base-4, #747474);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.timeline-view-all__page-size-trigger:hover,
+.timeline-view-all__page-size-trigger:focus {
+  background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+  outline: none;
+}
+
+.timeline-view-all__page-size-value {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+/* Opens upward so 25/50/100 stay visible above the card edge; scroll if needed */
+.timeline-view-all__page-size-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.125rem);
+  z-index: 40;
+  max-height: 8.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff);
+  border: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.timeline-view-all__page-size-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--timeline-g-color-neutral-base-10, #181818);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline-view-all__page-size-option:hover,
+.timeline-view-all__page-size-option:focus {
+  background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+  outline: none;
+}
+
+.timeline-view-all__page-size-option--selected {
+  background: var(--slds-g-color-brand-base-95, #eef4ff);
+  font-weight: 600;
+}
+
+.timeline-loaded-limit-message {
+  margin: 0.25rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.timeline-view-all__count,
+.timeline-container .timeline-view-all__count-input {
+  width: 5rem !important;
+  min-width: 5rem !important;
+  max-width: 5.5rem !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+.timeline-container .timeline-view-all__count-input lightning-input,
+.timeline-view-all__count-input {
+  --slds-c-input-sizing-min-width: 4rem;
+}
+
+.timeline-view-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0 0.5rem;
+  overflow: visible;
+}
+
+.timeline-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+  overflow: visible;
+}
+
+.timeline-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.timeline-pagination__icon-btn,
+.timeline-pagination__text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--lwc-colorTextDefault, #181818);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.timeline-pagination__text-btn--next:not(:disabled) {
+  color: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-pagination__icon-btn:hover:not(:disabled),
+.timeline-pagination__text-btn:hover:not(:disabled) {
+  color: var(--lwc-colorBrand, #0176d3);
+}
+
+.timeline-pagination__icon-btn:disabled,
+.timeline-pagination__text-btn:disabled {
+  color: var(--slds-g-color-neutral-base-50, #aeaeae);
+  cursor: default;
+}
+
+.timeline-pagination__page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--lwc-colorTextDefault, #181818);
+  margin-left: auto;
+}
+
+.timeline-pagination__page-label,
+.timeline-pagination__page-of {
+  white-space: nowrap;
+}
+
+.timeline-pagination__page-input {
+  width: 3.25rem;
+  min-width: 3.25rem;
+  max-width: 3.5rem;
+}
+
+.timeline-container .timeline-pagination__page-input lightning-input {
+  --slds-c-input-sizing-min-width: 2.75rem;
+}
+
+.timeline-container .timeline-view-more__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: auto !important;
+  min-height: 1.375rem !important;
+  height: 1.375rem;
+  padding: 0 0.75rem !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+  background: var(--timeline-g-color-palette-neutral-100, #ffffff) !important;
+  color: var(--lwc-colorBrand, #0176d3) !important;
+  border: 1px solid var(--slds-g-color-border-base-1, #747474) !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.75rem !important;
+  font-weight: var(--timeline-g-font-weight-4, 400) !important;
+  line-height: 1.25 !important;
+  cursor: pointer;
+}
+
+.timeline-container .timeline-view-more__btn:hover,
+.timeline-container .timeline-view-more__btn:focus {
+  background: var(--slds-g-color-neutral-base-95, #f3f3f3) !important;
+  color: var(--lwc-colorBrand, #0176d3) !important;
+  text-decoration: none !important;
+}
+
+/* No-configuration empty state (calm setup prompt, not warning alert) */
+.no-config-empty {
+  max-width: 26rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.no-config-empty__icon {
+  --slds-c-icon-color-foreground-default: var(
+    --lwc-colorTextIconDefault,
+    #747474
+  );
+}
+
+.no-config-empty__text {
+  line-height: 1.4;
+  font-size: 0.875rem;
+}
+
+/*
+ * Compact density for record pages: keep chrome thin so more activities
+ * are visible. Placed last so it wins over earlier viewport overrides.
+ */
+.timeline-card-title {
+  min-width: 0;
+}
+
+.timeline-card-actions {
+  gap: 0.25rem;
+}
+
+.timeline-publisher {
+  margin-bottom: 0.75rem;
+}
+
+.modern-timeline {
+  gap: 0.5rem !important;
+  overflow: visible !important;
+}
+
+.timeline-section {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.timeline-section-header {
+  padding: 0.25rem 0.5rem !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+}
+
+.timeline-section-header__icon-bg {
+  display: none !important;
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  min-width: 1.25rem !important;
+  min-height: 1.25rem !important;
+}
+
+.timeline-section-header__title {
+  font-size: 0.8125rem !important;
+  margin: 0 !important;
+}
+
+.timeline-section-header__subtitle {
+  font-size: 0.75rem !important;
+}
+
+.timeline-item {
+  padding: 0.375rem 0.5rem !important;
+}
+
+.timeline-item__icon {
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  min-width: 1.25rem !important;
+  min-height: 1.25rem !important;
+}
+
+.timeline-section-header__icon {
+  margin-right: 0.25rem !important;
+  gap: 0.25rem !important;
+}
+
+.timeline-item__actions lightning-button-icon {
+  padding: 0.25rem !important;
+}
+
+.timeline-item__actions lightning-button-icon lightning-icon {
+  width: 0.875rem !important;
+  height: 0.875rem !important;
+}
+
+.no-config-empty {
+  padding: 0.75rem;
+}
+
+/*
+ * Phone / small tablet layout (Salesforce mobile app).
+ * Must stay last: overrides the compact density block above and the
+ * earlier column-stacking rules that collapsed item titles to 0 height.
+ */
+@media (max-width: 768px) {
+  .timeline-body {
+    padding: 0.5rem;
+  }
+
+  /* Item: icon left, content right */
+  .timeline-item {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem !important;
+  }
+
+  .timeline-item__content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  /* Header: title + actions on one row, date on its own row below */
+  .timeline-item__header {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 0 0.25rem !important;
+  }
+
+  /* Inline flow: checkbox, title and badges wrap like text */
+  .timeline-item__title {
+    display: block !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Full title shown (no hover tooltip on touch devices) */
+  .timeline-item__title-link {
+    display: inline !important;
+    vertical-align: middle;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem !important;
+    line-height: 1.3;
+  }
+
+  .timeline-item__task-checkbox {
+    vertical-align: middle;
+    margin-right: 0.375rem;
+  }
+
+  .timeline-item__title > span {
+    margin: 0.125rem 0 0 0.375rem !important;
+    vertical-align: middle;
+  }
+
+  .timeline-item__actions {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 0.125rem !important;
+    margin: -0.375rem -0.375rem 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .timeline-item__meta {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    margin: 0.125rem 0 0 !important;
+    text-align: left !important;
+  }
+
+  .timeline-item__date {
+    font-size: 0.75rem;
+  }
+
+  .timeline-item__activity-summary {
+    margin: 0.25rem 0 0;
+    white-space: normal;
+  }
+
+  /* Field values wrap instead of being cut off (no hover tooltip on touch) */
+  .key-field__value,
+  .smart-field__value,
+  .smart-field__value--link {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-overflow: clip !important;
+  }
+
+  /* Publisher */
+  .timeline-publisher__btn {
+    min-height: 2.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .timeline-publisher__split .timeline-publisher__btn--dropdown {
+    width: 2.5rem;
+    flex-basis: 2.5rem;
+  }
+
+  .timeline-publisher__col:nth-child(odd) .timeline-publisher__menu {
+    left: 0;
+    right: auto;
+  }
+
+  .timeline-publisher__menu {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .timeline-publisher__menu-item {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    white-space: normal;
+  }
+
+  /* Inline composers (Email, Log a Call, Task, Event) */
+  .enhanced-modal__body .slds-size_1-of-2 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .enhanced-modal {
+    margin-bottom: 0.75rem;
+  }
+
+  .enhanced-modal__header {
+    padding: 0.75rem 1rem;
+  }
+
+  .enhanced-modal__header-content {
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .enhanced-modal__title {
+    font-size: 1.125rem;
+  }
+
+  .enhanced-modal__subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .enhanced-modal__body {
+    padding: 1rem;
+  }
+
+  .enhanced-modal__actions {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .enhanced-modal__close-btn {
+    min-width: 2.75rem !important;
+    min-height: 2.75rem;
+  }
+
+  .email-drafts-overlay {
+    padding: 0.5rem;
+  }
+
+  /* Filters */
+  .filters-grid {
+    align-items: stretch !important;
+  }
+
+  .search-field,
+  .object-type-field {
+    margin-right: 0 !important;
+  }
+}
+
+/* Touch targets (~40-44px) for coarse pointers, whatever the width */
+@media (hover: none) and (pointer: coarse) {
+  .timeline-item__actions {
+    opacity: 1 !important;
+  }
+
+  .timeline-item__actions lightning-button-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 2.5rem !important;
+    min-height: 2.5rem;
+    padding: 0 !important;
+  }
+
+  .timeline-item__task-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .timeline-section-header {
+    min-height: 2.75rem;
+  }
+
+  .timeline-card-actions {
+    gap: 0.5rem;
+  }
+
+  .timeline-publisher__btn {
+    min-height: 2.5rem;
+  }
+
+  .timeline-publisher__menu-item {
+    min-height: 2.75rem;
+  }
+
+  .checkbox-item {
+    min-height: 2rem;
+  }
+
+  .activity-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .timeline-pagination {
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
+    justify-content: center;
+  }
+
+  .timeline-pagination__nav {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .timeline-pagination__page-jump {
+    margin-left: 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .timeline-container .timeline-view-more__btn,
+  .timeline-container .email-drafts-load-btn {
+    min-height: 2.25rem !important;
+    height: auto;
+    padding: 0 1rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .task-related-to-filtered__trigger,
+  .task-related-to-filtered__option {
+    min-height: 2.75rem;
+  }
+}
+
+/* Choose Status sits above the timeline. The card clips overflow until it is open. */
+.timeline-container.choose-status-open {
+  overflow: visible !important;
+  contain: none !important;
+}
+
+.choose-status-backdrop {
+  z-index: 9000;
+}
+
+.choose-status-dialog {
+  position: fixed;
+  z-index: 9001;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.choose-status-dialog .slds-modal__container {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: 32rem;
+}

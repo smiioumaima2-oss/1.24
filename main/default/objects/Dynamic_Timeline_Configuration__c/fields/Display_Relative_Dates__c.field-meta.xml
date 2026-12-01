@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_Relative_Dates__c</fullName>
+    <defaultValue>true</defaultValue>
+    <deprecated>false</deprecated>
+    <description>If true, dates will be displayed in relative format (e.g., &quot;2 days ago&quot;). If false, dates will be displayed in absolute format.</description>
+    <inlineHelpText>If true, dates will be displayed in relative format (e.g., &quot;2 days ago&quot;). If false, dates will be displayed in absolute format.</inlineHelpText>
+    <label>Display Relative Dates</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

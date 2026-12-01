@@ -1,0 +1,1045 @@
+<template>
+  <!-- Permission Error Display - Show first if there's an error -->
+  <template if:true={hasPermissionError}>
+    <div class="permission-error-container">
+      <div class="permission-error-card">
+        <div class="permission-error-icon">
+          <lightning-icon
+            icon-name="utility:error"
+            size="small"
+          ></lightning-icon>
+        </div>
+        <div class="permission-error-content">
+          <div class="permission-error-message">
+            <template for:each={permissionErrorMessageLines} for:item="line">
+              <p key={line} class="permission-error-line">{line}</p>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Hide entire component if permission error -->
+  <template if:false={hasPermissionError}>
+    <div
+      class="timeline-config-container"
+      oneditconfiguration={handleEditConfiguration}
+      onconfiguretimeline={handleConfigureTimeline}
+    >
+      <!-- Header with wizard progress -->
+      <div class="slds-card modern-header">
+        <div class="timeline-config__card-header">
+          <div class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+              <lightning-icon
+                icon-name="utility:settings"
+                size="small"
+                class="header-icon"
+              ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+              <h2 class="modern-title">
+                Timeline Configuration - Activity App
+              </h2>
+              <p class="modern-subtitle">
+                Configure where to display the timeline and which objects/fields
+                to include
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="slds-card__body slds-card__body_inner slds-p-vertical_small"
+        >
+          <div class="slds-progress slds-p-bottom_large">
+            <ol class="slds-progress__list">
+              <li class={step1ProgressClass}>
+                <span
+                  class="slds-button slds-progress__marker timeline-config__progress-marker"
+                ></span>
+                <div class="slds-p-top_x-small slds-text-body_small">
+                  <div>Primary Object</div>
+                  <div class="slds-text-color_weak">
+                    Where to display the timeline
+                  </div>
+                </div>
+              </li>
+              <li class={step2ProgressClass}>
+                <span
+                  class="slds-button slds-progress__marker timeline-config__progress-marker"
+                ></span>
+                <div class="slds-p-top_x-small slds-text-body_small">
+                  <div>Child Objects</div>
+                  <div class="slds-text-color_weak">
+                    Which objects to include (max 10)
+                  </div>
+                </div>
+              </li>
+              <li class={step3ProgressClass}>
+                <span
+                  class="slds-button slds-progress__marker timeline-config__progress-marker"
+                ></span>
+                <div class="slds-p-top_x-small slds-text-body_small">
+                  <div>Fields Configuration</div>
+                  <div class="slds-text-color_weak">Detailed configuration</div>
+                </div>
+              </li>
+            </ol>
+            <div
+              class="slds-progress-bar slds-progress-bar_x-small timeline-config__progress-bar"
+            >
+              <span
+                class="slds-progress-bar__value"
+                style={progressBarStyle}
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <template if:true={isLoading}>
+        <div class="slds-align_absolute-center slds-m-around_large">
+          <lightning-spinner
+            alternative-text="Loading..."
+            size="medium"
+          ></lightning-spinner>
+        </div>
+      </template>
+
+      <!-- Error -->
+      <template if:true={errorMessage}>
+        <div class="slds-m-top_medium">
+          <div class="slds-notify slds-notify_alert slds-alert_error">
+            <span class="slds-assistive-text">Error</span>
+            <h2>{errorMessage}</h2>
+          </div>
+        </div>
+      </template>
+
+      <!-- Configuration Exists Warning -->
+      <template if:true={configurationExists}>
+        <div class="slds-m-top_medium">
+          <div class="slds-notify slds-notify_alert slds-alert_warning">
+            <span class="slds-assistive-text">Warning</span>
+            <div class="slds-grid slds-grid_align-spread">
+              <div>
+                <h2>Configuration Already Exists</h2>
+                <p class="slds-text-body_small slds-m-top_x-small">
+                  A timeline configuration with this name already exists for
+                  {selectedMainObject.label}. You can edit the existing
+                  configuration or choose a different name.
+                </p>
+              </div>
+              <div class="slds-m-left_medium">
+                <lightning-button
+                  label="Edit Existing"
+                  icon-name="utility:edit"
+                  variant="neutral"
+                  onclick={handleEditExistingConfiguration}
+                >
+                </lightning-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Step 1 -->
+      <template if:true={isStep1}>
+        <!-- Multi-config picker: shown when Edit is clicked on an object with several configurations -->
+        <template if:true={showConfigurationPicker}>
+          <div class="slds-card slds-m-top_medium">
+            <div class="slds-card__header">
+              <h3 class="slds-text-heading_medium">
+                Choose a Configuration
+              </h3>
+              <p class="slds-text-body_regular slds-text-color_weak">
+                {configurationPickerObjectLabel} has more than one timeline
+                configuration. Edit an existing one, or create a new
+                configuration.
+              </p>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+              <div class="config-picker-list">
+                <template
+                  for:each={configurationPickerItems}
+                  for:item="configItem"
+                >
+                  <div
+                    key={configItem.key}
+                    class="config-picker-card"
+                    data-configuration-id={configItem.configurationId}
+                    data-configuration-name={configItem.configurationName}
+                    onclick={handleSelectConfigurationForEdit}
+                  >
+                    <div class="config-picker-card-content">
+                      <div class="config-picker-icon">
+                        <lightning-icon
+                          icon-name="utility:settings"
+                          size="small"
+                        ></lightning-icon>
+                      </div>
+                      <div class="config-picker-info">
+                        <h4 class="config-picker-title">
+                          {configItem.configurationName}
+                        </h4>
+                        <p class="config-picker-summary">{configItem.summary}</p>
+                      </div>
+                      <div class="config-picker-actions">
+                        <lightning-button
+                          variant="brand"
+                          size="small"
+                          label="Edit"
+                          data-configuration-id={configItem.configurationId}
+                          data-configuration-name={configItem.configurationName}
+                          onclick={handleSelectConfigurationForEdit}
+                        >
+                        </lightning-button>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div
+                class="slds-m-top_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center"
+              >
+                <lightning-button
+                  label="Back"
+                  variant="neutral"
+                  icon-name="utility:back"
+                  onclick={handleCancelConfigurationPicker}
+                >
+                </lightning-button>
+                <lightning-button
+                  label="Create New Configuration"
+                  variant="brand"
+                  icon-name="utility:add"
+                  onclick={handleCreateNewConfigurationFromPicker}
+                >
+                </lightning-button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <template if:false={showConfigurationPicker}>
+        <div class="slds-card slds-m-top_medium">
+          <div class="slds-card__header">
+            <h3 class="slds-text-heading_medium">
+              Step 1: Where to Display the Timeline?
+            </h3>
+            <p class="slds-text-body_regular slds-text-color_weak">
+              Select the Salesforce object where the timeline will be displayed
+              (record detail page)
+            </p>
+          </div>
+          <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-m-bottom_medium">
+              <lightning-input
+                type="search"
+                label="Search for an object"
+                placeholder="e.g., Account, Contact, Opportunity..."
+                value={searchTerm}
+                onchange={handleSearch}
+              >
+              </lightning-input>
+              <template if:true={isEnrichingObjects}>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                  Loading more objects in the background…
+                </p>
+              </template>
+            </div>
+
+            <!-- Modern Objects Grid with Pagination -->
+            <div class="modern-objects-grid">
+              <template if:true={hasObjectsToDisplay}>
+                <template for:each={paginatedObjects} for:item="obj">
+                  <div
+                    key={obj.name}
+                    class={obj.cardClass}
+                    data-object-name={obj.name}
+                    onclick={handleMainObjectSelect}
+                  >
+                    <div class="object-card-content">
+                      <div class="object-icon">
+                        <lightning-icon
+                          icon-name="utility:database"
+                          size="small"
+                        ></lightning-icon>
+                      </div>
+                      <div class="object-info">
+                        <h4 class="object-title">
+                          {obj.label}
+                          <template if:true={obj.isDefaultPrimary}>
+                            <lightning-icon
+                              icon-name="utility:check"
+                              size="x-small"
+                              class="status-icon default-icon"
+                              title="Default"
+                            ></lightning-icon>
+                          </template>
+                          <template if:true={obj.isSavedPrimary}>
+                            <lightning-icon
+                              icon-name="utility:check"
+                              size="x-small"
+                              class="status-icon configured-icon"
+                              title="Configured"
+                            ></lightning-icon>
+                          </template>
+                        </h4>
+                        <p class="object-name">{obj.name}</p>
+                        <div class="object-badges">
+                          <span
+                            class="slds-badge timeline-config__badge slds-theme_shade"
+                            >{obj.type}</span
+                          >
+                        </div>
+                      </div>
+                      <div class="object-actions">
+                        <template if:true={obj.isDefaultPrimary}>
+                          <lightning-button
+                            variant="success"
+                            size="small"
+                            label="Edit"
+                            data-primary-name={obj.name}
+                            onclick={handleEditDefaultPrimary}
+                          >
+                          </lightning-button>
+                        </template>
+                        <template if:true={obj.isSavedPrimary}>
+                          <lightning-button
+                            variant="success"
+                            size="small"
+                            label="Edit"
+                            data-primary-name={obj.name}
+                            onclick={handleEditSavedPrimary}
+                          >
+                          </lightning-button>
+                          <lightning-button
+                            variant="brand"
+                            size="small"
+                            label="New"
+                            icon-name="utility:add"
+                            data-primary-name={obj.name}
+                            onclick={handleCreateNewForSavedPrimary}
+                          >
+                          </lightning-button>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </template>
+              <template if:false={hasObjectsToDisplay}>
+                <div class="slds-align_absolute-center slds-m-around_large">
+                  <div class="slds-text-align_center">
+                    <lightning-icon
+                      icon-name="utility:info"
+                      size="medium"
+                      class="slds-m-bottom_small"
+                    ></lightning-icon>
+                    <p class="slds-text-heading_small slds-m-bottom_x-small">
+                      No objects available
+                    </p>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                      <template if:true={isLoading}>
+                        Loading objects...
+                      </template>
+                      <template if:false={isLoading}>
+                        Please check your permissions or refresh the page.
+                      </template>
+                    </p>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Pagination Footer for Objects -->
+            <template if:true={showObjectsPagination}>
+              <div class="pagination-stats">
+                Showing {startIndex} to {endIndex} of {totalObjects} objects
+              </div>
+              <div class="pagination-nav">
+                <lightning-button
+                  label="Previous"
+                  variant="neutral"
+                  size="small"
+                  disabled={isFirstPage}
+                  onclick={goToPreviousPage}
+                  class="timeline-config__nav-btn"
+                >
+                </lightning-button>
+                <span class="page-indicator"
+                  >Page {currentPage} of {totalPages}</span
+                >
+                <lightning-button
+                  label="Next"
+                  variant="neutral"
+                  size="small"
+                  disabled={isLastPage}
+                  onclick={goToNextPage}
+                  class="timeline-config__nav-btn"
+                >
+                </lightning-button>
+              </div>
+            </template>
+          </div>
+        </div>
+        </template>
+      </template>
+
+      <!-- Step 2 -->
+      <template if:true={isStep2}>
+        <!-- Standard Child Objects Selection -->
+        <div class="slds-card slds-m-top_medium">
+          <div class="slds-card__header">
+            <h3 class="slds-text-heading_medium">
+              Step 2: Which Objects to Include in the Timeline?
+            </h3>
+            <p class="slds-text-body_regular">
+              Timeline displayed on:
+              <lightning-badge
+                label={selectedMainObjectLabel}
+              ></lightning-badge>
+            </p>
+            <p class="slds-text-body_small slds-text-color_weak">
+              Select up to 10 directly related objects. Indirect (2nd-level)
+              objects are also listed — up to 3. Field configuration (Key Fields
+              and display fields) works the same way for both.
+            </p>
+            <div class="slds-m-top_small">
+              <span class={selectionCounterClass}>
+                {selectedChildObjectsCount}/10 direct ·
+                {selectedIndirectChildObjectsCount}/3 indirect selected
+                <template if:true={isEditModeForParent}>
+                  <span
+                    class="slds-text-body_small slds-text-color_weak slds-m-left_small"
+                  >
+                    ({preservedChildObjectsCount} existing,
+                    {newSelectedChildObjectsCount} new)
+                  </span>
+                </template>
+              </span>
+            </div>
+          </div>
+          <div class="slds-card__body slds-card__body_inner">
+            <!-- Configuration Name - In step 2 -->
+            <div class="slds-m-bottom_medium">
+              <lightning-input
+                type="text"
+                label="Timeline Configuration Name"
+                placeholder="e.g., Timeline for Account, Timeline for Contact..."
+                value={configurationName}
+                onchange={handleConfigNameChange}
+                required
+              >
+              </lightning-input>
+              <p
+                class="slds-text-body_small slds-text-color_weak slds-m-top_x-small"
+              >
+                The name will be automatically generated when selecting the
+                parent object
+              </p>
+            </div>
+            <!-- Preserved (existing) objects - Only in normal mode (not in parent edit mode) -->
+            <template if:true={isEditModeForParent}>
+              <template if:true={hasExistingChildObjects}>
+                <div class="slds-m-bottom_medium">
+                  <h4 class="slds-text-heading_small slds-m-bottom_x-small">
+                    Configured objects ({preservedChildObjectsCount})
+                  </h4>
+                  <p
+                    class="slds-text-body_small slds-text-color_weak slds-m-bottom_small"
+                  >
+                    Click Edit to change the fields displayed for an object
+                    already configured, or Remove to delete it from this
+                    configuration.
+                  </p>
+                  <div class="slds-grid slds-wrap slds-gutters_small">
+                    <template
+                      for:each={reactiveExistingChildObjects}
+                      for:item="childObj"
+                    >
+                      <div
+                        key={childObj.id}
+                        class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_small"
+                      >
+                        <div class="slds-box slds-box_small slds-theme_shade configured-child-card">
+                          <div class="configured-child-info">
+                            <h5
+                              class="slds-text-heading_small slds-truncate"
+                              title={childObj.label}
+                            >
+                              {childObj.label}
+                            </h5>
+                            <p
+                              class="slds-text-body_small slds-text-color_weak slds-truncate"
+                            >
+                              {childObj.name}
+                            </p>
+                            <template if:true={childObj.isIndirect}>
+                              <p
+                                class="slds-text-body_small slds-text-color_weak slds-truncate"
+                                title={childObj.indirectBadgeLabel}
+                              >
+                                {childObj.indirectBadgeLabel}
+                              </p>
+                            </template>
+                            <template if:true={childObj.titleField}>
+                              <p
+                                class="slds-text-body_small slds-text-color_weak slds-truncate"
+                                title={childObj.titleField}
+                              >
+                                Title: {childObj.titleField}
+                              </p>
+                            </template>
+                            <template if:true={childObj.dateField}>
+                              <p
+                                class="slds-text-body_small slds-text-color_weak slds-truncate"
+                                title={childObj.dateField}
+                              >
+                                Date: {childObj.dateField}
+                              </p>
+                            </template>
+                            <template if:true={childObj.relationField}>
+                              <p
+                                class="slds-text-body_small slds-text-color_weak slds-truncate"
+                                title={childObj.relationField}
+                              >
+                                Relation: {childObj.relationField}
+                              </p>
+                            </template>
+                            <p
+                              class="slds-text-body_small slds-text-color_weak"
+                            >
+                              {childObj.displayFieldsCount} fields
+                            </p>
+                          </div>
+                          <div class="configured-child-actions">
+                            <lightning-button
+                              label="Edit"
+                              icon-name="utility:edit"
+                              data-child-object-id={childObj.id}
+                              onclick={handleEditChildObject}
+                            >
+                            </lightning-button>
+                            <lightning-button
+                              label="Remove"
+                              icon-name="utility:delete"
+                              variant="destructive-text"
+                              data-child-object-id={childObj.id}
+                              onclick={handleRemoveConfiguredChild}
+                            >
+                            </lightning-button>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </template>
+            <template if:false={isEditModeForParent}>
+              <template if:true={preservedChildObjects}>
+                <div class="slds-m-bottom_medium">
+                  <h4 class="slds-text-heading_small slds-m-bottom_small">
+                    Existing objects ({preservedChildObjectsCount})
+                  </h4>
+                  <div class="slds-grid slds-wrap slds-gutters">
+                    <template
+                      for:each={preservedChildObjects}
+                      for:item="childObj"
+                    >
+                      <div
+                        key={childObj.name}
+                        class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"
+                      >
+                        <div class="slds-box slds-theme_shade">
+                          <div class="slds-media">
+                            <div class="slds-media__figure">
+                              <lightning-icon
+                                icon-name="utility:lock"
+                                size="small"
+                              ></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                              <h5 class="slds-text-heading_small">
+                                {childObj.label}
+                              </h5>
+                              <p
+                                class="slds-text-body_small slds-text-color_weak"
+                              >
+                                {childObj.name}
+                              </p>
+                              <div class="slds-m-top_x-small">
+                                <span class="slds-badge slds-theme_success"
+                                  >Preserved</span
+                                >
+                                <span
+                                  class="slds-text-body_small slds-text-color_weak slds-m-left_x-small"
+                                >
+                                  {childObj.displayFieldsCount} fields
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </template>
+
+            <!-- Available objects for selection -->
+            <div class="slds-m-bottom_medium">
+              <h4 class="slds-text-heading_small slds-m-bottom_small">
+                <template if:true={isEditModeForParent}>
+                  Add new objects ({newSelectedChildObjectsCount} selected)
+                </template>
+                <template if:false={isEditModeForParent}>
+                  Select objects
+                </template>
+              </h4>
+              <template if:true={isEditModeForParent}>
+                <p
+                  class="slds-text-body_small slds-text-color_weak slds-m-bottom_small"
+                >
+                  Check the objects you want to add to your existing
+                  configuration, or click Continue to edit the fields of the
+                  objects already configured.
+                </p>
+              </template>
+
+              <!-- Search field for child objects -->
+              <div class="slds-m-bottom_medium">
+                <lightning-input
+                  type="text"
+                  label="Search Objects"
+                  placeholder="Search by object name or label..."
+                  value={childObjectsSearchTerm}
+                  onchange={handleChildObjectsSearch}
+                >
+                </lightning-input>
+              </div>
+
+              <!-- Modern Child Objects Grid with Pagination -->
+              <div class="modern-child-objects-grid">
+                <template for:each={paginatedChildObjects} for:item="childObj">
+                  <div
+                    key={childObj.optionKey}
+                    class="modern-child-card"
+                    data-child-name={childObj.name}
+                    data-child-option-key={childObj.optionKey}
+                    onclick={handleChildObjectToggle}
+                  >
+                    <div class="child-card-content">
+                      <div class="child-checkbox">
+                        <lightning-input
+                          type="checkbox"
+                          checked={childObj.isSelected}
+                          disabled={childObj.isDisabled}
+                        >
+                        </lightning-input>
+                      </div>
+                      <div class="child-info">
+                        <h4 class="child-title">
+                          {childObj.label}
+                          <template if:true={childObj.isDefault}>
+                            <lightning-icon
+                              icon-name="utility:check"
+                              size="x-small"
+                              class="status-icon default-icon"
+                              title="Default"
+                            ></lightning-icon>
+                          </template>
+                        </h4>
+                        <p class="child-name">{childObj.name}</p>
+                        <div class="child-relation">
+                          <span
+                            class="slds-badge timeline-config__badge slds-theme_shade"
+                            >{childObj.relationType}</span
+                          >
+                          <template if:true={childObj.isIndirect}>
+                            <span
+                              class="slds-badge slds-theme_info slds-m-left_xx-small"
+                              title={childObj.indirectBadgeLabel}
+                              >{childObj.indirectBadgeLabel}</span
+                            >
+                          </template>
+                        </div>
+                      </div>
+                      <div class="child-actions">
+                        <template if:true={childObj.isDefault}>
+                          <lightning-button
+                            variant="success"
+                            size="small"
+                            label="Edit"
+                            data-child-name={childObj.name}
+                            onclick={handleEditDefaultChild}
+                          >
+                          </lightning-button>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Pagination Footer for Child Objects -->
+              <template if:true={showChildObjectsPagination}>
+                <div class="pagination-stats">
+                  Showing {childStartIndex} to {childEndIndex} of
+                  {totalChildObjects} child objects
+                </div>
+                <div class="pagination-nav">
+                  <lightning-button
+                    label="Previous"
+                    variant="neutral"
+                    size="small"
+                    disabled={isFirstChildPage}
+                    onclick={goToPreviousChildPage}
+                    class="timeline-config__nav-btn"
+                  >
+                  </lightning-button>
+                  <span class="page-indicator"
+                    >Page {currentChildPage} of {totalChildPages}</span
+                  >
+                  <lightning-button
+                    label="Next"
+                    variant="neutral"
+                    size="small"
+                    disabled={isLastChildPage}
+                    onclick={goToNextChildPage}
+                    class="timeline-config__nav-btn"
+                  >
+                  </lightning-button>
+                </div>
+              </template>
+            </div>
+
+            <div class="slds-m-top_large">
+              <lightning-button
+                label="← Back"
+                onclick={goToPreviousStep}
+                class="slds-m-right_small"
+              ></lightning-button>
+              <lightning-button
+                label="Continue →"
+                onclick={goToNextStep}
+                disabled={cantProceedToStep3}
+                variant="brand"
+              ></lightning-button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Step 3 -->
+      <template if:true={isStep3}>
+        <div class="slds-card slds-m-top_medium">
+          <div class="slds-card__header">
+            <h3 class="slds-text-heading_medium">
+              Step 3: Field Configuration
+            </h3>
+            <p class="slds-text-body_regular">
+              For each selected object, choose the fields to display in the
+              timeline
+            </p>
+          </div>
+          <div class="slds-card__body slds-card__body_inner">
+            <div class="field-configs-container">
+              <template
+                for:each={selectedChildObjectsWithFields}
+                for:item="objConfig"
+              >
+                <div
+                  key={objConfig.optionKey}
+                  class="slds-card field-config-card timeline-config__card"
+                >
+                  <div class="slds-card__header timeline-config__card-header">
+                    <h4 class="slds-card__header-title slds-text-heading_small">
+                      <lightning-icon
+                        icon-name="utility:link"
+                        size="small"
+                        class="slds-m-right_x-small"
+                      ></lightning-icon>
+                      {objConfig.configurationTitle}
+                    </h4>
+                  </div>
+                  <div class="slds-card__body slds-card__body_inner">
+                    <template if:true={objConfig.isLoadingFields}>
+                      <div class="slds-align_absolute-center">
+                        <lightning-spinner
+                          alternative-text="Loading fields..."
+                          size="small"
+                        ></lightning-spinner>
+                      </div>
+                    </template>
+
+                    <template if:false={objConfig.isLoadingFields}>
+                      <template if:true={objConfig.errorLoadingFields}>
+                        <div
+                          class="slds-notify slds-notify_alert slds-theme_error slds-m-bottom_medium"
+                          role="alert"
+                        >
+                          <span class="slds-assistive-text">error</span>
+                          <h2>
+                            {objConfig.label} is not available in this org (no
+                            accessible fields). Go back and select another
+                            object.
+                          </h2>
+                        </div>
+                      </template>
+                      <template if:false={objConfig.errorLoadingFields}>
+                      <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-3">
+                          <lightning-combobox
+                            name="keyField1"
+                            label="Key Field 1"
+                            placeholder="Select key field 1..."
+                            options={objConfig.availableKeyField1Options}
+                            value={objConfig.selectedKeyField1}
+                            onchange={handleSpecialFieldChange}
+                            data-object-name={objConfig.name}
+                            data-option-key={objConfig.optionKey}
+                            data-field-type="keyField1"
+                          >
+                          </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                          <lightning-combobox
+                            name="keyField2"
+                            label="Key Field 2"
+                            placeholder="Select key field 2..."
+                            options={objConfig.availableKeyField2Options}
+                            value={objConfig.selectedKeyField2}
+                            onchange={handleSpecialFieldChange}
+                            data-object-name={objConfig.name}
+                            data-option-key={objConfig.optionKey}
+                            data-field-type="keyField2"
+                          >
+                          </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                          <div class="field-counter">
+                            <label class="slds-form-element__label"
+                              >Total Selected Fields</label
+                            >
+                            <div class="slds-form-element__control">
+                              <span class="counter-badge"
+                                >{objConfig.totalSelectedFieldsCount}/
+                                {maxSelectedFields} fields</span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="fields-section">
+                        <h5 class="slds-text-heading_small slds-m-bottom_small">
+                          Fields to display in the timeline:
+                        </h5>
+                        <div class="fields-grid">
+                          <template
+                            for:each={objConfig.allFields}
+                            for:item="field"
+                          >
+                            <template if:false={field.isHidden}>
+                              <div key={field.name} class="field-item">
+                                <lightning-input
+                                  type="checkbox"
+                                  label={field.displayLabel}
+                                  checked={field.isSelected}
+                                  onchange={handleFieldSelectionChange}
+                                  data-object-name={objConfig.name}
+                                  data-option-key={objConfig.optionKey}
+                                  data-field-name={field.name}
+                                >
+                                </lightning-input>
+                              </div>
+                            </template>
+                          </template>
+                        </div>
+                      </div>
+
+                      <template if:true={objConfig.hasSelectedFields}>
+                        <div class="slds-m-top_medium">
+                          <h6
+                            class="slds-text-heading_x-small slds-m-bottom_x-small"
+                          >
+                            Preview of selected fields:
+                          </h6>
+                          <div class="selected-fields-preview">
+                            <template
+                              for:each={objConfig.selectedFieldsList}
+                              for:item="fieldName"
+                            >
+                              <span
+                                key={fieldName}
+                                class="slds-badge timeline-config__badge slds-theme_shade slds-m-right_xx-small slds-m-bottom_xx-small"
+                                >{fieldName}</span
+                              >
+                            </template>
+                          </div>
+                        </div>
+                      </template>
+                      </template>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Indirect (2nd-level) objects use Step 2 selection + same field cards above. -->
+
+            <div
+              class="slds-m-top_large slds-grid slds-grid_align-spread timeline-config__actions"
+            >
+              <div>
+                <lightning-button
+                  label="← Back"
+                  onclick={goToPreviousStep}
+                  class="timeline-config__btn"
+                ></lightning-button>
+              </div>
+              <div>
+                <lightning-button
+                  label="Preview"
+                  onclick={handlePreview}
+                  icon-name="utility:preview"
+                  class="timeline-config__btn slds-m-right_small"
+                ></lightning-button>
+                <lightning-button
+                  label="Save Configuration"
+                  onclick={handleSave}
+                  disabled={cantSave}
+                  variant="success"
+                  icon-name="utility:save"
+                  class="timeline-config__btn slds-m-right_small"
+                ></lightning-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Success -->
+      <template if:true={successMessage}>
+        <div class="slds-m-top_medium">
+          <div class="slds-notify slds-notify_alert slds-alert_success">
+            <span class="slds-assistive-text">Success</span>
+            <h2>{successMessage}</h2>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <!-- ========== NEW: MODAL PREVIEW (SLDS) ========== -->
+    <template if:true={showPreviewModal}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="preview-heading"
+        class="slds-modal slds-fade-in-open"
+      >
+        <div class="slds-modal__container timeline-config__modal-container">
+          <!-- Header -->
+          <header class="slds-modal__header">
+            <lightning-button-icon
+              icon-name="utility:close"
+              alternative-text="Close"
+              class="slds-modal__close slds-button slds-button_icon"
+              onclick={closePreview}
+            >
+            </lightning-button-icon>
+            <h2 id="preview-heading" class="slds-text-heading_medium">
+              Timeline Preview – {configurationName}
+            </h2>
+            <p class="slds-text-body_small slds-text-color_weak">
+              On {selectedMainObject.label}
+            </p>
+          </header>
+
+          <!-- Body -->
+          <div
+            class="slds-modal__content timeline-config__modal-content slds-p-around_medium"
+            id="modal-content-id-1"
+          >
+            <ul class="slds-timeline">
+              <template for:each={previewItems} for:item="item">
+                <li
+                  key={item.key}
+                  class="slds-timeline__item slds-timeline__item_task"
+                >
+                  <span class="slds-assistive-text">Activity</span>
+                  <div class="slds-media">
+                    <div class="slds-media__figure slds-timeline__icon">
+                      <lightning-icon
+                        icon-name={item.iconName}
+                        size="small"
+                        variant="inverse"
+                      ></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                      <div
+                        class="slds-grid slds-grid_align-spread slds-timeline__trigger"
+                      >
+                        <h3
+                          class="slds-truncate slds-text-heading_small"
+                          title={item.title}
+                        >
+                          {item.title}
+                        </h3>
+                        <p class="slds-text-body_small slds-text-color_weak">
+                          {item.subtitle}
+                        </p>
+                      </div>
+
+                      <p class="slds-m-top_x-small">
+                        <template if:true={item.keyFields}>
+                          <template for:each={item.keyFields} for:item="kf">
+                            <lightning-badge
+                              key={kf}
+                              label={kf}
+                              class="slds-m-right_xx-small slds-m-bottom_xx-small"
+                            ></lightning-badge>
+                          </template>
+                        </template>
+                      </p>
+
+                      <div class="slds-m-top_x-small">
+                        <template if:true={item.fields}>
+                          <template for:each={item.fields} for:item="fld">
+                            <span
+                              key={fld}
+                              class="slds-badge timeline-config__badge slds-theme_shade slds-m-right_xx-small slds-m-bottom_xx-small"
+                              >{fld}</span
+                            >
+                          </template>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </template>
+            </ul>
+          </div>
+
+          <!-- Footer -->
+          <footer class="slds-modal__footer">
+            <lightning-button
+              variant="neutral"
+              label="Close"
+              onclick={closePreview}
+            ></lightning-button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+  </template>
+</template>
